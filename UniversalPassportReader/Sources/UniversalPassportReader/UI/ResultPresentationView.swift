@@ -127,9 +127,35 @@ public struct ResultPresentationView: View {
                         .shadow(color: Color.black.opacity(0.4), radius: 16, y: 8)
                         
                         // Verification Status Widgets
-                        HStack(spacing: 12) {
-                            StatusWidget(title: "NFC Chip BAC", status: data.isBACAuthenticated ? "PASSED" : "FAILED", systemName: "checkmark.shield.fill", color: .cyan)
-                            StatusWidget(title: "Passive Auth", status: data.isPassiveAuthenticated ? "VERIFIED" : "UNVERIFIED", systemName: "signature", color: .purple)
+                        VStack(spacing: 12) {
+                            HStack(spacing: 12) {
+                                StatusWidget(
+                                    title: "Chip Auth",
+                                    status: data.isBACAuthenticated ? data.authProtocolUsed : "NONE",
+                                    systemName: data.isBACAuthenticated ? "checkmark.shield.fill" : "shield.slash.fill",
+                                    color: data.isBACAuthenticated ? .cyan : .orange
+                                )
+                                StatusWidget(
+                                    title: "MRZ Digits",
+                                    status: data.isMRZValid ? "VALID" : "INVALID",
+                                    systemName: data.isMRZValid ? "checkmark.seal.fill" : "exclamationmark.triangle.fill",
+                                    color: data.isMRZValid ? .green : .red
+                                )
+                            }
+                            HStack(spacing: 12) {
+                                StatusWidget(
+                                    title: "Passive Auth",
+                                    status: data.passiveAuthResult.status.displayText,
+                                    systemName: "signature",
+                                    color: passiveAuthColor(data.passiveAuthResult.status)
+                                )
+                                StatusWidget(
+                                    title: "Active Auth",
+                                    status: data.activeAuthResult.status.displayText,
+                                    systemName: "key.viewfinder",
+                                    color: activeAuthColor(data.activeAuthResult.status)
+                                )
+                            }
                         }
                         .padding(.horizontal, 16)
                         
@@ -151,6 +177,18 @@ public struct ResultPresentationView: View {
                                 InfoRow(label: "Date of Expiry", value: formatDate(data.expiryDate))
                                 if let personalNum = data.personalNumber {
                                     InfoRow(label: "Personal Identifier", value: personalNum)
+                                }
+                                if !data.readDataGroups.isEmpty {
+                                    InfoRow(label: "Data Groups Read", value: data.readDataGroups.map { "DG\($0)" }.joined(separator: ", "))
+                                }
+                                if let digest = data.passiveAuthResult.digestAlgorithm {
+                                    InfoRow(label: "SOD Digest", value: digest)
+                                }
+                                if let signer = data.passiveAuthResult.documentSignerSubject {
+                                    InfoRow(label: "Document Signer", value: signer)
+                                }
+                                if !data.passiveAuthResult.details.isEmpty {
+                                    InfoRow(label: "Verification Note", value: data.passiveAuthResult.details)
                                 }
                             }
                             .padding(.all, 20)
@@ -191,6 +229,23 @@ public struct ResultPresentationView: View {
         formatter.dateStyle = .medium
         formatter.timeStyle = .none
         return formatter.string(from: date)
+    }
+
+    private func passiveAuthColor(_ status: PassiveAuthStatus) -> Color {
+        switch status {
+        case .verified: return .green
+        case .hashesAndSignatureValidNoCSCA: return .orange
+        case .failed: return .red
+        case .notPerformed: return .gray
+        }
+    }
+
+    private func activeAuthColor(_ status: ActiveAuthStatus) -> Color {
+        switch status {
+        case .passed: return .green
+        case .failed: return .red
+        case .notSupported, .notPerformed: return .gray
+        }
     }
 }
 

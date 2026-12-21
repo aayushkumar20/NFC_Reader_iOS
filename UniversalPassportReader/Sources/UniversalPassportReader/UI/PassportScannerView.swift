@@ -198,7 +198,16 @@ public struct PassportScannerView: View {
                         personalNumber: nil,
                         faceImage: nil,
                         isBACAuthenticated: true,
-                        isPassiveAuthenticated: true
+                        isPassiveAuthenticated: false,
+                        authProtocolUsed: "SIM-MOCK",
+                        isMRZValid: true,
+                        passiveAuthResult: PassiveAuthResult(
+                            status: .hashesAndSignatureValidNoCSCA,
+                            details: "Simulator preview only. Load a CSCA Master List for real Passive Authentication."
+                        ),
+                        activeAuthResult: .notPerformed,
+                        availableDataGroups: [1, 2],
+                        readDataGroups: [1, 2]
                     )
                 }
             }

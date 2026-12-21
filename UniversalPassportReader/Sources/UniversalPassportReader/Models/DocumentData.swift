@@ -2,7 +2,7 @@ import UIKit
 
 public struct DocumentData: Identifiable {
     public var id: String { documentNumber }
-    
+
     public let documentType: String // e.g. "Passport", "ID Card", "Visa"
     public let documentNumber: String
     public let issuingCountry: String
@@ -16,7 +16,14 @@ public struct DocumentData: Identifiable {
     public let faceImage: UIImage?
     public let isBACAuthenticated: Bool
     public let isPassiveAuthenticated: Bool
-    
+    public let authProtocolUsed: String
+    public let isMRZValid: Bool
+    public let mrzCheckDigitDetails: [String: Bool]
+    public let passiveAuthResult: PassiveAuthResult
+    public let activeAuthResult: ActiveAuthResult
+    public let availableDataGroups: [Int]
+    public let readDataGroups: [Int]
+
     public init(
         documentType: String,
         documentNumber: String,
@@ -30,7 +37,14 @@ public struct DocumentData: Identifiable {
         personalNumber: String? = nil,
         faceImage: UIImage? = nil,
         isBACAuthenticated: Bool = false,
-        isPassiveAuthenticated: Bool = false
+        isPassiveAuthenticated: Bool = false,
+        authProtocolUsed: String = "None",
+        isMRZValid: Bool = false,
+        mrzCheckDigitDetails: [String: Bool] = [:],
+        passiveAuthResult: PassiveAuthResult? = nil,
+        activeAuthResult: ActiveAuthResult = .notPerformed,
+        availableDataGroups: [Int] = [],
+        readDataGroups: [Int] = []
     ) {
         self.documentType = documentType
         self.documentNumber = documentNumber
@@ -44,9 +58,19 @@ public struct DocumentData: Identifiable {
         self.personalNumber = personalNumber
         self.faceImage = faceImage
         self.isBACAuthenticated = isBACAuthenticated
-        self.isPassiveAuthenticated = isPassiveAuthenticated
+        let resolvedPA = passiveAuthResult ?? (isPassiveAuthenticated
+            ? PassiveAuthResult(status: .verified, details: "Verified.")
+            : .notPerformed)
+        self.passiveAuthResult = resolvedPA
+        self.isPassiveAuthenticated = resolvedPA.status.isVerified
+        self.activeAuthResult = activeAuthResult
+        self.authProtocolUsed = authProtocolUsed
+        self.isMRZValid = isMRZValid
+        self.mrzCheckDigitDetails = mrzCheckDigitDetails
+        self.availableDataGroups = availableDataGroups
+        self.readDataGroups = readDataGroups
     }
-    
+
     public var age: Int? {
         guard let dateOfBirth = dateOfBirth else { return nil }
         let calendar = Calendar.current

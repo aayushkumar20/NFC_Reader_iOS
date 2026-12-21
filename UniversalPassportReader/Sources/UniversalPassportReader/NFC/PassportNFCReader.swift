@@ -7,19 +7,21 @@ public enum PassportReaderError: Error, LocalizedError {
     case invalidTag
     case selectApplicationFailed
     case mutualAuthenticationFailed
+    case paceAuthenticationFailed(String)
     case secureMessagingError
     case fileReadError(String)
     case parsingError
     case userCancelled
     case tagError(String)
-    
+
     public var errorDescription: String? {
         switch self {
         case .connectionFailed: return "Failed to connect to the passport chip."
         case .invalidTag: return "The scanned tag is not a valid ICAO document."
         case .selectApplicationFailed: return "Could not access the passport application on the chip."
         case .mutualAuthenticationFailed: return "Authentication failed. The MRZ keys might be incorrect."
-        case .secureMessagingError: return "Secure messaging encryption failed."
+        case .paceAuthenticationFailed(let msg): return "PACE authentication failed: \(msg)"
+        case .secureMessagingError: return "Secure messaging encryption or MAC verification failed."
         case .fileReadError(let file): return "Failed to read data group: \(file)."
         case .parsingError: return "Failed to parse data group details."
         case .userCancelled: return "NFC reading session was cancelled by the user."
@@ -36,22 +38,24 @@ public enum PassportAuthKey: Hashable {
 }
 
 public class PassportNFCReader: NSObject, NFCTagReaderSessionDelegate {
-    
+
     private var session: NFCTagReaderSession?
     private var mrz: ParsedMRZ?
     private var authKey: PassportAuthKey = .none
-    
-    // Session Keys
-    private var kSenc: [UInt8] = []
-    private var kSmac: [UInt8] = []
-    private var ssc: [UInt8] = []
-    private var isSecureChannelEstablished = false
-    
+
+    // Active Secure Messaging channel (supports 3DES for BAC/PACE-3DES and AES-128/192/256 for PACE-AES)
+    private var secureChannel: SecureMessagingChannel?
+    private var authProtocolUsed: String = "None"
+    private var isChipAuthenticated = false
+
+    // Trust store used for Passive Authentication
+    public var trustStore: CSCACertificateStore = .shared
+
     // Callbacks
     public var onProgress: ((String, Double) -> Void)?
     public var onCompletion: ((DocumentData) -> Void)?
     public var onError: ((PassportReaderError) -> Void)?
-    
+
     public func startReading(mrz: ParsedMRZ) {
         let derivedKey = PassportAuthKey.mrz(
             documentNumber: mrz.documentNumber,
@@ -60,44 +64,46 @@ public class PassportNFCReader: NSObject, NFCTagReaderSessionDelegate {
         )
         self.startReading(mrz: mrz, authKey: derivedKey)
     }
-    
+
     public func startReading(mrz: ParsedMRZ?, authKey: PassportAuthKey) {
         self.mrz = mrz
         self.authKey = authKey
-        self.isSecureChannelEstablished = false
-        self.kSenc = []
-        self.kSmac = []
-        self.ssc = []
-        
+        self.secureChannel = nil
+        self.authProtocolUsed = "None"
+        self.isChipAuthenticated = false
+
+        if trustStore.count == 0 {
+            trustStore.loadFromBundle(.main)
+        }
+
         guard NFCTagReaderSession.readingAvailable else {
             self.onError?(.connectionFailed)
             return
         }
-        
+
         session = NFCTagReaderSession(pollingOption: .iso14443, delegate: self, queue: nil)
         session?.alertMessage = "Hold your iPhone near the passport/ID card chip."
         session?.begin()
     }
-    
+
     // MARK: - NFCTagReaderSessionDelegate
-    
+
     public func tagReaderSessionDidBecomeActive(_ session: NFCTagReaderSession) {
-        updateProgress("Connecting to chip...", progress: 0.1)
+        updateProgress("Connecting to chip...", progress: 0.08)
     }
-    
+
     public func tagReaderSession(_ session: NFCTagReaderSession, didInvalidateWithError error: Error) {
         let nfcError = error as NSError
-        if nfcError.code == 200 { // System cancelled / User dismissed
+        if nfcError.code == 200 {
             self.onError?(.userCancelled)
         } else {
             self.onError?(.tagError(error.localizedDescription))
         }
     }
-    
+
     public func tagReaderSession(_ session: NFCTagReaderSession, didDetect tags: [NFCTag]) {
-        guard tags.count > 0 else { return }
-        let tag = tags.first!
-        
+        guard let tag = tags.first else { return }
+
         session.connect(to: tag) { [weak self] error in
             guard let self = self else { return }
             if let error = error {
@@ -105,23 +111,131 @@ public class PassportNFCReader: NSObject, NFCTagReaderSessionDelegate {
                 self.onError?(.connectionFailed)
                 return
             }
-            
+
             guard case let .iso7816(iso7816Tag) = tag else {
                 session.invalidate(errorMessage: "Invalid document chip.")
                 self.onError?(.invalidTag)
                 return
             }
-            
-            self.readPassportData(tag: iso7816Tag, session: session)
+
+            self.authenticateAndRead(tag: iso7816Tag, session: session)
         }
     }
-    
-    // MARK: - Core Reading Sequence
-    
-    private func readPassportData(tag: NFCISO7816Tag, session: NFCTagReaderSession) {
-        updateProgress("Selecting passport application...", progress: 0.2)
-        
-        // 1. Select Passport Application AID A0000002471001
+
+    // MARK: - Authentication Sequence (PACE first, BAC fallback)
+
+    private func authenticateAndRead(tag: NFCISO7816Tag, session: NFCTagReaderSession) {
+        if case .none = authKey {
+            authProtocolUsed = "Plain"
+            selectPassportApplication(tag: tag, session: session) { [weak self] ok in
+                guard let self = self, ok else { return }
+                self.updateProgress("Reading chip data directly (No Auth)...", progress: 0.35)
+                self.readAllDocumentData(tag: tag, session: session)
+            }
+            return
+        }
+
+        // For .customHex, skip PACE and go directly to BAC
+        if case .customHex = authKey {
+            selectPassportApplication(tag: tag, session: session) { [weak self] ok in
+                guard let self = self, ok else { return }
+                self.updateProgress("Establishing BAC (Custom Hex Keys)...", progress: 0.25)
+                self.performBAC(tag: tag, session: session)
+            }
+            return
+        }
+
+        // 1. Read EF.CardAccess (01 1C) from Master File before selecting eMRTD AID (ICAO 9303 Part 11 §4.4)
+        updateProgress("Checking PACE support (EF.CardAccess)...", progress: 0.15)
+        readPassportFile(tag: tag, fileId: [0x01, 0x1C], useSecure: false) { [weak self] cardAccessBytes in
+            guard let self = self else { return }
+
+            if let cardAccess = cardAccessBytes {
+                let paceInfos = SecurityInfosParser.parsePACEInfos(from: cardAccess)
+                if let bestPACE = SecurityInfosParser.selectBestPACEInfo(from: paceInfos) {
+                    self.attemptPACE(bestPACE, tag: tag, session: session)
+                    return
+                }
+            }
+
+            // No supported PACE found
+            if case .can = self.authKey {
+                let msg = "Document does not advertise supported PACE parameters for CAN authentication."
+                session.invalidate(errorMessage: msg)
+                self.onError?(.paceAuthenticationFailed(msg))
+                return
+            }
+
+            // Fall back to BAC (MRZ)
+            self.selectPassportApplication(tag: tag, session: session) { ok in
+                guard ok else { return }
+                self.updateProgress("Establishing secure channel (BAC)...", progress: 0.25)
+                self.performBAC(tag: tag, session: session)
+            }
+        }
+    }
+
+    private func attemptPACE(_ paceInfo: PACEInfo, tag: NFCISO7816Tag, session: NFCTagReaderSession) {
+        let passwordBytes: [UInt8]
+        let passwordType: PACEPasswordType
+
+        switch authKey {
+        case .mrz(let docNumber, let dob, let doe):
+            let mrzInfo = PassportCrypto.buildMRZInfo(docNumber: docNumber, dob: dob, doe: doe)
+            passwordBytes = Array(mrzInfo.utf8)
+            passwordType = .mrz
+        case .can(let canString):
+            passwordBytes = Array(canString.trimmingCharacters(in: .whitespacesAndNewlines).utf8)
+            passwordType = .can
+        default:
+            return
+        }
+
+        let label = "PACE-\(paceInfo.agreement.rawValue)-\(paceInfo.mapping.rawValue)-\(paceInfo.cipher.rawValue)"
+        updateProgress("Authenticating via \(label)...", progress: 0.22)
+
+        PACEProtocol.perform(
+            paceInfo: paceInfo,
+            passwordBytes: passwordBytes,
+            passwordType: passwordType,
+            sendAPDU: { [weak self] cmd, cb in
+                self?.sendPlainAPDU(tag: tag, command: cmd, completion: cb)
+            },
+            completion: { [weak self] result in
+                guard let self = self else { return }
+                switch result {
+                case .success(let channel):
+                    self.secureChannel = channel
+                    self.authProtocolUsed = label
+                    self.isChipAuthenticated = true
+                    self.updateProgress("PACE secure channel established.", progress: 0.32)
+
+                    // Select eMRTD AID over the established PACE secure channel
+                    self.selectPassportApplication(tag: tag, session: session) { ok in
+                        guard ok else { return }
+                        self.readAllDocumentData(tag: tag, session: session)
+                    }
+
+                case .failure(let error):
+                    // If MRZ credentials were used, gracefully fall back to BAC on older/hybrid chips
+                    if case .mrz = self.authKey {
+                        self.secureChannel = nil
+                        self.selectPassportApplication(tag: tag, session: session) { ok in
+                            guard ok else { return }
+                            self.updateProgress("Falling back to BAC...", progress: 0.28)
+                            self.performBAC(tag: tag, session: session)
+                        }
+                    } else {
+                        let msg = error.localizedDescription
+                        session.invalidate(errorMessage: msg)
+                        self.onError?(.paceAuthenticationFailed(msg))
+                    }
+                }
+            }
+        )
+    }
+
+    private func selectPassportApplication(tag: NFCISO7816Tag, session: NFCTagReaderSession, completion: @escaping (Bool) -> Void) {
         let selectApp = APDUCommand(
             cla: 0x00,
             ins: 0xA4,
@@ -129,31 +243,28 @@ public class PassportNFCReader: NSObject, NFCTagReaderSessionDelegate {
             p2: 0x0C,
             data: [0xA0, 0x00, 0x00, 0x02, 0x47, 0x10, 0x01]
         )
-        
-        sendPlainAPDU(tag: tag, command: selectApp) { [weak self] response, error in
-            guard let self = self else { return }
+
+        let useSecure = (secureChannel != nil)
+        let transport: (NFCISO7816Tag, APDUCommand, @escaping (APDUResponse, Error?) -> Void) -> Void =
+            useSecure ? sendSecureAPDU : sendPlainAPDU
+
+        transport(tag, selectApp) { [weak self] response, error in
+            guard let self = self else { completion(false); return }
             if error != nil || !response.isSuccess {
                 session.invalidate(errorMessage: "Failed to access passport application.")
                 self.onError?(.selectApplicationFailed)
+                completion(false)
                 return
             }
-            
-            if case .none = self.authKey {
-                self.isSecureChannelEstablished = false
-                self.updateProgress("Reading chip data directly (No BAC)...", progress: 0.4)
-                self.readDataGroups(tag: tag, session: session)
-            } else {
-                self.updateProgress("Establishing secure channel (BAC)...", progress: 0.3)
-                self.performBAC(tag: tag, session: session)
-            }
+            completion(true)
         }
     }
-    
+
     private func performBAC(tag: NFCISO7816Tag, session: NFCTagReaderSession) {
         let kEnc: [UInt8]
         let kMac: [UInt8]
-        
-        switch self.authKey {
+
+        switch authKey {
         case .mrz(let docNumber, let birthDateString, let expiryDateString):
             let (derivedEnc, derivedMac) = PassportCrypto.deriveBACKeys(
                 docNumber: docNumber,
@@ -162,7 +273,7 @@ public class PassportNFCReader: NSObject, NFCTagReaderSessionDelegate {
             )
             kEnc = derivedEnc
             kMac = derivedMac
-            
+
         case .customHex(let kEncHex, let kMacHex):
             guard let parsedEnc = PassportCrypto.hexToBytes(kEncHex),
                   let parsedMac = PassportCrypto.hexToBytes(kMacHex),
@@ -173,38 +284,29 @@ public class PassportNFCReader: NSObject, NFCTagReaderSessionDelegate {
             }
             kEnc = parsedEnc
             kMac = parsedMac
-            
-        case .can(let canString):
-            let hash = PassportCrypto.sha1(Array(canString.utf8))
-            let kSeed = Array(hash[0..<16])
-            let hashEnc = PassportCrypto.sha1(kSeed + [0x00, 0x00, 0x00, 0x01])
-            let hashMac = PassportCrypto.sha1(kSeed + [0x00, 0x00, 0x00, 0x02])
-            kEnc = Array(hashEnc[0..<16])
-            kMac = Array(hashMac[0..<16])
-            
-        case .none:
-            kEnc = []
-            kMac = []
+
+        default:
+            session.invalidate(errorMessage: "Unsupported credentials for BAC.")
+            self.onError?(.mutualAuthenticationFailed)
+            return
         }
-        
-        // GET CHALLENGE
+
         let getChallenge = APDUCommand(cla: 0x00, ins: 0x84, p1: 0x00, p2: 0x00, le: 8)
-        sendPlainAPDU(tag: tag, command: getChallenge) { [weak self] response, error in
+        sendPlainAPDU(tag: tag, command: getChallenge) { [weak self] response, _ in
             guard let self = self else { return }
-            guard let rPICC = response.data.count == 8 ? response.data : nil, response.isSuccess else {
+            guard response.isSuccess, response.data.count == 8 else {
                 session.invalidate(errorMessage: "Failed to retrieve chip challenge.")
                 self.onError?(.mutualAuthenticationFailed)
                 return
             }
-            
-            // Generate Random reader challenge
+            let rPICC = response.data
+
             var rIFD = [UInt8](repeating: 0, count: 8)
             _ = SecRandomCopyBytes(kSecRandomDefault, rIFD.count, &rIFD)
-            
+
             var kIFD = [UInt8](repeating: 0, count: 16)
             _ = SecRandomCopyBytes(kSecRandomDefault, kIFD.count, &kIFD)
-            
-            // Encrypt reader challenges
+
             let s = rIFD + rPICC + kIFD
             let zeroes = [UInt8](repeating: 0, count: 8)
             guard let eIFD = PassportCrypto.encrypt3DESCBC(key: kEnc, iv: zeroes, data: s) else {
@@ -212,163 +314,247 @@ public class PassportNFCReader: NSObject, NFCTagReaderSessionDelegate {
                 self.onError?(.mutualAuthenticationFailed)
                 return
             }
-            
+
             let mIFD = PassportCrypto.mac3(eIFD, key: kMac)
-            let cmdData = eIFD + mIFD
-            
-            // MUTUAL AUTHENTICATION APDU
-            let mutAuth = APDUCommand(cla: 0x00, ins: 0x82, p1: 0x00, p2: 0x00, data: cmdData, le: 40)
-            
-            self.sendPlainAPDU(tag: tag, command: mutAuth) { response, error in
+            let mutAuth = APDUCommand(cla: 0x00, ins: 0x82, p1: 0x00, p2: 0x00, data: eIFD + mIFD, le: 40)
+
+            self.sendPlainAPDU(tag: tag, command: mutAuth) { response, _ in
                 guard response.isSuccess, response.data.count == 40 else {
                     session.invalidate(errorMessage: "Mutual authentication failed.")
                     self.onError?(.mutualAuthenticationFailed)
                     return
                 }
-                
+
                 let ePICC = Array(response.data[0..<32])
                 let mPICC = Array(response.data[32..<40])
-                
-                // Verify PICC MAC
+
                 let calculatedMac = PassportCrypto.mac3(ePICC, key: kMac)
                 guard mPICC == calculatedMac else {
                     session.invalidate(errorMessage: "Checksum verification failed.")
                     self.onError?(.mutualAuthenticationFailed)
                     return
                 }
-                
-                // Decrypt PICC Response
+
                 guard let decrypted = PassportCrypto.decrypt3DESCBC(key: kEnc, iv: zeroes, data: ePICC) else {
                     session.invalidate(errorMessage: "Failed to decrypt response.")
                     self.onError?(.mutualAuthenticationFailed)
                     return
                 }
-                
+
                 let piccChallenge = Array(decrypted[0..<8])
                 let readerChallenge = Array(decrypted[8..<16])
                 let kPICC = Array(decrypted[16..<32])
-                
-                // Verify reader challenge matches
+
                 guard readerChallenge == rIFD else {
                     session.invalidate(errorMessage: "Replay attack detected.")
                     self.onError?(.mutualAuthenticationFailed)
                     return
                 }
-                
-                // Establish Session Keys
+
                 var kSeed = [UInt8](repeating: 0, count: 16)
                 for i in 0..<16 {
                     kSeed[i] = kIFD[i] ^ kPICC[i]
                 }
-                
-                let hashEnc = PassportCrypto.sha1(kSeed + [0x00, 0x00, 0x00, 0x01])
-                let hashMac = PassportCrypto.sha1(kSeed + [0x00, 0x00, 0x00, 0x02])
-                
-                self.kSenc = Array(hashEnc[0..<16])
-                self.kSmac = Array(hashMac[0..<16])
-                self.ssc = PassportCrypto.computeSSC(piccNonce: piccChallenge, ifdNonce: rIFD)
-                self.isSecureChannelEstablished = true
-                
-                self.updateProgress("Secure connection established.", progress: 0.4)
-                self.readDataGroups(tag: tag, session: session)
+
+                let kSenc = PassportCrypto.deriveKDFKey(seed: kSeed, counter: 1, useSHA256: false, keyLength: 16, applyDESParity: true)
+                let kSmac = PassportCrypto.deriveKDFKey(seed: kSeed, counter: 2, useSHA256: false, keyLength: 16, applyDESParity: true)
+                let initialSSC = PassportCrypto.computeSSC(piccNonce: piccChallenge, ifdNonce: rIFD)
+
+                self.secureChannel = SecureMessagingChannel(cipher: .tripleDES, kEnc: kSenc, kMac: kSmac, ssc: initialSSC)
+                self.authProtocolUsed = "BAC-3DES"
+                self.isChipAuthenticated = true
+
+                self.updateProgress("BAC secure channel established.", progress: 0.35)
+                self.readAllDocumentData(tag: tag, session: session)
             }
         }
     }
-    
-    private func readDataGroups(tag: NFCISO7816Tag, session: NFCTagReaderSession) {
-        // Read EF.DG1 (MRZ details)
-        self.updateProgress("Reading document details (DG1)...", progress: 0.5)
-        
-        self.readPassportFile(tag: tag, fileId: [0x01, 0x01]) { [weak self] dg1Bytes in
-            guard let self = self, let dg1Bytes = dg1Bytes else {
-                session.invalidate(errorMessage: "Failed to read DG1.")
-                self?.onError?(.fileReadError("DG1"))
-                return
-            }
-            
-            // Read EF.DG2 (Biometric photo)
-            self.updateProgress("Reading face photo (DG2)...", progress: 0.7)
-            
-            self.readPassportFile(tag: tag, fileId: [0x01, 0x02]) { dg2Bytes in
-                guard let dg2Bytes = dg2Bytes else {
-                    session.invalidate(errorMessage: "Failed to read DG2.")
-                    self.onError?(.fileReadError("DG2"))
+
+    // MARK: - Reading Data Groups + Validation + Authentication
+
+    private func readAllDocumentData(tag: NFCISO7816Tag, session: NFCTagReaderSession) {
+        let useSM = (secureChannel != nil)
+
+        // Read EF.COM (01 1E) first to discover available Data Groups
+        readPassportFile(tag: tag, fileId: [0x01, 0x1E], useSecure: useSM) { [weak self] comBytes in
+            guard let self = self else { return }
+            let comInfo = comBytes.flatMap { SecurityInfosParser.parseEFCOM(from: $0) }
+            let availableTags = comInfo?.dataGroupTags ?? []
+            let availableDGs = availableTags.compactMap { Self.dataGroupNumber(forTag: $0) }.sorted()
+
+            // Read EF.DG1 (MRZ)
+            self.updateProgress("Reading document details (DG1)...", progress: 0.42)
+            self.readPassportFile(tag: tag, fileId: [0x01, 0x01], useSecure: useSM) { dg1Bytes in
+                guard let dg1Bytes = dg1Bytes else {
+                    session.invalidate(errorMessage: "Failed to read DG1.")
+                    self.onError?(.fileReadError("DG1"))
                     return
                 }
-                
-                self.updateProgress("Decoding documents...", progress: 0.9)
-                self.parseExtractedData(dg1: dg1Bytes, dg2: dg2Bytes, session: session)
+
+                // Read EF.DG2 (Face Photo)
+                self.updateProgress("Reading face photo (DG2)...", progress: 0.55)
+                self.readPassportFile(tag: tag, fileId: [0x01, 0x02], useSecure: useSM) { dg2Bytes in
+                    guard let dg2Bytes = dg2Bytes else {
+                        session.invalidate(errorMessage: "Failed to read DG2.")
+                        self.onError?(.fileReadError("DG2"))
+                        return
+                    }
+
+                    var dgMap: [Int: [UInt8]] = [1: dg1Bytes, 2: dg2Bytes]
+
+                    // Read optional extra DGs (DG11, DG12, DG14, DG15) listed in EF.COM
+                    var optionalQueue: [(num: Int, fileId: [UInt8])] = []
+                    let candidateExtras: [(tag: UInt8, num: Int, fileId: [UInt8])] = [
+                        (0x6B, 11, [0x01, 0x0B]),
+                        (0x6C, 12, [0x01, 0x0C]),
+                        (0x6E, 14, [0x01, 0x0E]),
+                        (0x6F, 15, [0x01, 0x0F])
+                    ]
+                    for extra in candidateExtras {
+                        if comInfo == nil || comInfo!.hasDataGroup(extra.tag) {
+                            optionalQueue.append((extra.num, extra.fileId))
+                        }
+                    }
+
+                    self.readOptionalDataGroups(tag: tag, queue: optionalQueue, useSecure: useSM, accumulated: dgMap) { allDGs in
+                        dgMap = allDGs
+
+                        // Read EF.SOD (01 1D) for Passive Authentication
+                        self.updateProgress("Reading security object (EF.SOD)...", progress: 0.85)
+                        self.readPassportFile(tag: tag, fileId: [0x01, 0x1D], useSecure: useSM) { sodBytes in
+                            let paResult: PassiveAuthResult
+                            if let sodBytes = sodBytes {
+                                self.updateProgress("Verifying Passive Authentication...", progress: 0.90)
+                                paResult = PassiveAuthenticator.verify(
+                                    sodBytes: sodBytes,
+                                    dataGroups: dgMap,
+                                    trustStore: self.trustStore
+                                )
+                            } else {
+                                paResult = PassiveAuthResult(status: .failed("EF.SOD could not be read from chip."), details: "Missing EF.SOD.")
+                            }
+
+                            // Active Authentication if DG15 is present
+                            if let dg15Bytes = dgMap[15], let dg15Key = ActiveAuthenticator.parseDG15(dg15Bytes) {
+                                self.updateProgress("Verifying Active Authentication...", progress: 0.94)
+                                self.performActiveAuthentication(tag: tag, dg15Key: dg15Key, useSecure: useSM) { aaResult in
+                                    self.finishWithData(
+                                        dg1: dg1Bytes,
+                                        dg2: dg2Bytes,
+                                        availableDGs: availableDGs,
+                                        readDGs: dgMap.keys.sorted(),
+                                        passiveAuth: paResult,
+                                        activeAuth: aaResult,
+                                        session: session
+                                    )
+                                }
+                            } else {
+                                self.finishWithData(
+                                    dg1: dg1Bytes,
+                                    dg2: dg2Bytes,
+                                    availableDGs: availableDGs,
+                                    readDGs: dgMap.keys.sorted(),
+                                    passiveAuth: paResult,
+                                    activeAuth: .notSupported,
+                                    session: session
+                                )
+                            }
+                        }
+                    }
+                }
             }
         }
     }
-    
-    private func parseExtractedData(dg1: [UInt8], dg2: [UInt8], session: NFCTagReaderSession) {
-        // 1. Parse DG1 to extract MRZ values
+
+    private func readOptionalDataGroups(
+        tag: NFCISO7816Tag,
+        queue: [(num: Int, fileId: [UInt8])],
+        useSecure: Bool,
+        accumulated: [Int: [UInt8]],
+        completion: @escaping ([Int: [UInt8]]) -> Void
+    ) {
+        guard let next = queue.first else {
+            completion(accumulated)
+            return
+        }
+        let rest = Array(queue.dropFirst())
+        readPassportFile(tag: tag, fileId: next.fileId, useSecure: useSecure) { [weak self] bytes in
+            var updated = accumulated
+            if let bytes = bytes {
+                updated[next.num] = bytes
+            }
+            self?.readOptionalDataGroups(tag: tag, queue: rest, useSecure: useSecure, accumulated: updated, completion: completion)
+        }
+    }
+
+    private func performActiveAuthentication(
+        tag: NFCISO7816Tag,
+        dg15Key: ActiveAuthenticator.DG15PublicKey,
+        useSecure: Bool,
+        completion: @escaping (ActiveAuthResult) -> Void
+    ) {
+        var challenge = [UInt8](repeating: 0, count: 8)
+        _ = SecRandomCopyBytes(kSecRandomDefault, challenge.count, &challenge)
+
+        let cmd = APDUCommand(cla: 0x00, ins: 0x88, p1: 0x00, p2: 0x00, data: challenge, le: 256)
+        let transport: (NFCISO7816Tag, APDUCommand, @escaping (APDUResponse, Error?) -> Void) -> Void =
+            useSecure ? sendSecureAPDU : sendPlainAPDU
+
+        transport(tag, cmd) { response, error in
+            guard error == nil, response.isSuccess, !response.data.isEmpty else {
+                completion(ActiveAuthResult(status: .failed(String(format: "INTERNAL AUTHENTICATE failed (SW=%04X).", response.sw))))
+                return
+            }
+            let result = ActiveAuthenticator.verify(dg15Key: dg15Key, challenge: challenge, signature: response.data)
+            completion(result)
+        }
+    }
+
+    private func finishWithData(
+        dg1: [UInt8],
+        dg2: [UInt8],
+        availableDGs: [Int],
+        readDGs: [Int],
+        passiveAuth: PassiveAuthResult,
+        activeAuth: ActiveAuthResult,
+        session: NFCTagReaderSession
+    ) {
         let nodes = ASN1Parser.parse(bytes: dg1)
-        guard let mrzNode = ASN1Parser.findNode(tag: 0x5F1F, in: nodes) else {
+        guard let mrzNode = ASN1Parser.findNode(tag: 0x5F1F, in: nodes),
+              let mrzString = String(bytes: mrzNode.value, encoding: .utf8) else {
             session.invalidate(errorMessage: "DG1 parsed successfully, but MRZ template was missing.")
             self.onError?(.parsingError)
             return
         }
-        
-        // The value contains the actual MRZ lines. Usually trailing spaces or prefix formatting.
-        guard let mrzString = String(bytes: mrzNode.value, encoding: .utf8) else {
-            session.invalidate(errorMessage: "Could not read MRZ encoding.")
-            self.onError?(.parsingError)
-            return
-        }
-        
-        // Parse raw string
-        // Passport MRZ typically contains two rows of 44, or card contains 3 rows of 30, etc.
-        // We chunk the MRZ string into lines
+
         let chars = Array(mrzString)
         var mrzLines: [String] = []
-        
         if chars.count >= 88 && chars.count % 44 == 0 {
-            let row1 = String(chars[0..<44])
-            let row2 = String(chars[44..<88])
-            mrzLines = [row1, row2]
+            mrzLines = [String(chars[0..<44]), String(chars[44..<88])]
         } else if chars.count >= 90 && chars.count % 30 == 0 {
-            let row1 = String(chars[0..<30])
-            let row2 = String(chars[30..<60])
-            let row3 = String(chars[60..<90])
-            mrzLines = [row1, row2, row3]
+            mrzLines = [String(chars[0..<30]), String(chars[30..<60]), String(chars[60..<90])]
         } else if chars.count >= 72 && chars.count % 36 == 0 {
-            let row1 = String(chars[0..<36])
-            let row2 = String(chars[36..<72])
-            mrzLines = [row1, row2]
-        } else {
-            // If the formatting has different whitespaces or splits, fall back to our existing parsed MRZ
-            if let mrz = self.mrz {
-                mrzLines = mrz.rawString.components(separatedBy: "\n")
-            }
+            mrzLines = [String(chars[0..<36]), String(chars[36..<72])]
+        } else if let mrz = self.mrz {
+            mrzLines = mrz.rawString.components(separatedBy: "\n")
         }
-        
-        let parsedMRZ = MRZParser.parse(lines: mrzLines) ?? self.mrz
-        
-        guard let finalMRZ = parsedMRZ else {
+
+        guard let finalMRZ = MRZParser.parse(lines: mrzLines) ?? self.mrz else {
             session.invalidate(errorMessage: "Failed to parse MRZ details.")
             self.onError?(.parsingError)
             return
         }
-        
-        // 2. Parse DG2 to extract Face image
+
         let dg2Nodes = ASN1Parser.parse(bytes: dg2)
-        
-        var faceImage: UIImage? = nil
-        if let biometricNode = ASN1Parser.findNode(tag: 0x5F2E, in: dg2Nodes) {
-            if let imageBytes = ASN1Parser.extractJPEGBytes(from: biometricNode.value) {
-                faceImage = UIImage(data: Data(imageBytes))
-            }
+        var faceImage: UIImage?
+        if let biometricNode = ASN1Parser.findNode(tag: 0x5F2E, in: dg2Nodes),
+           let imageBytes = ASN1Parser.extractJPEGBytes(from: biometricNode.value) {
+            faceImage = UIImage(data: Data(imageBytes))
         }
-        
-        // Fallback: search entire DG2 payload for image signature
-        if faceImage == nil {
-            if let imageBytes = ASN1Parser.extractJPEGBytes(from: dg2) {
-                faceImage = UIImage(data: Data(imageBytes))
-            }
+        if faceImage == nil, let imageBytes = ASN1Parser.extractJPEGBytes(from: dg2) {
+            faceImage = UIImage(data: Data(imageBytes))
         }
-        
+
         let document = DocumentData(
             documentType: finalMRZ.documentType,
             documentNumber: finalMRZ.documentNumber,
@@ -379,122 +565,131 @@ public class PassportNFCReader: NSObject, NFCTagReaderSessionDelegate {
             nationality: finalMRZ.nationality,
             dateOfBirth: finalMRZ.birthDate,
             gender: finalMRZ.gender,
+            personalNumber: finalMRZ.personalNumber,
             faceImage: faceImage,
-            isBACAuthenticated: self.authKey != .none,
-            isPassiveAuthenticated: self.authKey != .none
+            isBACAuthenticated: isChipAuthenticated,
+            isPassiveAuthenticated: passiveAuth.status.isVerified,
+            authProtocolUsed: authProtocolUsed,
+            isMRZValid: finalMRZ.isValid,
+            mrzCheckDigitDetails: finalMRZ.checkDigitResults,
+            passiveAuthResult: passiveAuth,
+            activeAuthResult: activeAuth,
+            availableDataGroups: availableDGs,
+            readDataGroups: readDGs
         )
-        
-        session.alertMessage = "Read successful!"
+
+        session.alertMessage = "Read complete!"
         session.invalidate()
-        
+
         DispatchQueue.main.async { [weak self] in
             self?.onCompletion?(document)
         }
     }
-    
-    // MARK: - Secure Messaging Communicator
-    
-    private func readPassportFile(tag: NFCISO7816Tag, fileId: [UInt8], completion: @escaping ([UInt8]?) -> Void) {
-        // 1. SELECT FILE
+
+    // MARK: - File Reader
+
+    private func readPassportFile(tag: NFCISO7816Tag, fileId: [UInt8], useSecure: Bool, completion: @escaping ([UInt8]?) -> Void) {
         let selectCmd = APDUCommand(cla: 0x00, ins: 0xA4, p1: 0x02, p2: 0x0C, data: fileId)
-        
-        let transport = isSecureChannelEstablished ? sendSecureAPDU : sendPlainAPDU
-        
+        let transport: (NFCISO7816Tag, APDUCommand, @escaping (APDUResponse, Error?) -> Void) -> Void =
+            useSecure ? sendSecureAPDU : sendPlainAPDU
+
         transport(tag, selectCmd) { [weak self] response, error in
-            guard let self = self else {
+            guard let self = self, error == nil, response.isSuccess else {
                 completion(nil)
                 return
             }
-            guard response.isSuccess, error == nil else {
-                completion(nil)
-                return
-            }
-            
-            // 2. Read first 4 bytes to check length
+
             let readHeaderCmd = APDUCommand(cla: 0x00, ins: 0xB0, p1: 0x00, p2: 0x00, le: 4)
-            
             transport(tag, readHeaderCmd) { response, error in
-                guard response.isSuccess, error == nil, response.data.count >= 2 else {
+                guard error == nil, response.isSuccess, response.data.count >= 2,
+                      let totalSize = self.parseFileSize(headerBytes: response.data) else {
                     completion(nil)
                     return
                 }
-                
-                // Parse length
-                guard let (headerSize, totalSize) = self.parseFileSize(headerBytes: response.data) else {
-                    completion(nil)
-                    return
-                }
-                
-                // 3. Read complete file in chunks
-                var fileBytes = [UInt8]()
-                self.readBinaryChunks(tag: tag, totalSize: totalSize, currentOffset: 0, accumulated: fileBytes, useSecure: self.isSecureChannelEstablished, completion: completion)
+                self.readBinaryChunks(tag: tag, totalSize: totalSize, currentOffset: 0, accumulated: [], useSecure: useSecure, completion: completion)
             }
         }
     }
-    
-    private func readBinaryChunks(tag: NFCISO7816Tag, totalSize: Int, currentOffset: Int, accumulated: [UInt8], useSecure: Bool, completion: @escaping ([UInt8]?) -> Void) {
+
+    private func readBinaryChunks(
+        tag: NFCISO7816Tag,
+        totalSize: Int,
+        currentOffset: Int,
+        accumulated: [UInt8],
+        useSecure: Bool,
+        completion: @escaping ([UInt8]?) -> Void
+    ) {
         if currentOffset >= totalSize {
             completion(accumulated)
             return
         }
-        
+
         let remaining = totalSize - currentOffset
-        let chunkSize = min(remaining, 220) // Maximum safe payload chunk size
-        
+        let chunkSize = min(remaining, 220)
         let p1 = UInt8((currentOffset >> 8) & 0xFF)
         let p2 = UInt8(currentOffset & 0xFF)
-        
         let readCmd = APDUCommand(cla: 0x00, ins: 0xB0, p1: p1, p2: p2, le: chunkSize)
-        
-        let transport = useSecure ? sendSecureAPDU : sendPlainAPDU
-        
+        let transport: (NFCISO7816Tag, APDUCommand, @escaping (APDUResponse, Error?) -> Void) -> Void =
+            useSecure ? sendSecureAPDU : sendPlainAPDU
+
         transport(tag, readCmd) { [weak self] response, error in
-            guard let self = self else {
+            guard let self = self, error == nil, response.isSuccess else {
                 completion(nil)
                 return
             }
-            guard response.isSuccess, error == nil else {
-                completion(nil)
-                return
-            }
-            
+
             var newBytes = accumulated
             newBytes.append(contentsOf: response.data)
-            
-            // Update percentage progress if DG2 reading
+
             if totalSize > 1000 {
-                let progressVal = Double(currentOffset + chunkSize) / Double(totalSize)
+                let progressVal = min(1.0, Double(currentOffset + chunkSize) / Double(totalSize))
                 let pct = Int(progressVal * 100)
-                self.updateProgress("Downloading photo (\(pct)%)...", progress: 0.7 + (progressVal * 0.2))
+                self.updateProgress("Downloading photo (\(pct)%)...", progress: 0.55 + (progressVal * 0.25))
             }
-            
+
             self.readBinaryChunks(tag: tag, totalSize: totalSize, currentOffset: currentOffset + chunkSize, accumulated: newBytes, useSecure: useSecure, completion: completion)
         }
     }
-    
-    private func parseFileSize(headerBytes: [UInt8]) -> (headerSize: Int, fileSize: Int)? {
+
+    private func parseFileSize(headerBytes: [UInt8]) -> Int? {
         guard headerBytes.count >= 2 else { return nil }
         let lenByte = headerBytes[1]
-        
         if (lenByte & 0x80) == 0 {
-            return (2, 2 + Int(lenByte))
-        } else {
-            let numBytes = Int(lenByte & 0x7F)
-            if numBytes == 1 {
-                guard headerBytes.count >= 3 else { return nil }
-                let len = Int(headerBytes[2])
-                return (3, 3 + len)
-            } else if numBytes == 2 {
-                guard headerBytes.count >= 4 else { return nil }
-                let len = (Int(headerBytes[2]) << 8) | Int(headerBytes[3])
-                return (4, 4 + len)
-            }
+            return 2 + Int(lenByte)
         }
-        return nil
+        let numBytes = Int(lenByte & 0x7F)
+        guard numBytes >= 1, numBytes <= 3, headerBytes.count >= 2 + numBytes else { return nil }
+        var len = 0
+        for i in 0..<numBytes {
+            len = (len << 8) | Int(headerBytes[2 + i])
+        }
+        return 2 + numBytes + len
     }
-    
-    // MARK: - APDU Transmission Helpers
-    
+
+    private static func dataGroupNumber(forTag tag: UInt8) -> Int? {
+        switch tag {
+        case 0x61: return 1
+        case 0x75: return 2
+        case 0x63: return 3
+        case 0x76: return 4
+        case 0x65: return 5
+        case 0x66: return 6
+        case 0x67: return 7
+        case 0x68: return 8
+        case 0x69: return 9
+        case 0x6A: return 10
+        case 0x6B: return 11
+        case 0x6C: return 12
+        case 0x6D: return 13
+        case 0x6E: return 14
+        case 0x6F: return 15
+        case 0x70: return 16
+        default: return nil
+        }
+    }
+
+    // MARK: - APDU Helpers
+
     private func sendPlainAPDU(tag: NFCISO7816Tag, command: APDUCommand, completion: @escaping (APDUResponse, Error?) -> Void) {
         let nfcAPDU = NFCISO7816APDU(
             instructionClass: command.cla,
@@ -504,173 +699,39 @@ public class PassportNFCReader: NSObject, NFCTagReaderSessionDelegate {
             data: Data(command.data),
             expectedResponseLength: command.le ?? -1
         )
-        
         tag.sendCommand(apdu: nfcAPDU) { data, sw1, sw2, error in
             completion(APDUResponse(data: Array(data), sw1: sw1, sw2: sw2), error)
         }
     }
-    
+
     private func sendSecureAPDU(tag: NFCISO7816Tag, command: APDUCommand, completion: @escaping (APDUResponse, Error?) -> Void) {
-        guard isSecureChannelEstablished else {
-            completion(APDUResponse(data: [], sw1: 0x00, sw2: 0x00), PassportReaderError.secureMessagingError)
+        guard let channel = secureChannel, let wrapped = channel.wrapCommand(command) else {
+            completion(APDUResponse(data: [], sw1: 0, sw2: 0), PassportReaderError.secureMessagingError)
             return
         }
-        
-        // 1. Increment SSC
-        incrementSSC(&ssc)
-        
-        // 2. Encrypt command data if present
-        var do87: [UInt8] = []
-        if !command.data.isEmpty {
-            let padded = PassportCrypto.padISO9797(command.data)
-            
-            // Calculate IV = 3DES-ECB(Ksenc, SSC)
-            guard let iv = PassportCrypto.encrypt3DESECB(key: kSenc, data: ssc) else {
-                completion(APDUResponse(data: [], sw1: 0, sw2: 0), PassportReaderError.secureMessagingError)
-                return
-            }
-            
-            guard let encrypted = PassportCrypto.encrypt3DESCBC(key: kSenc, iv: iv, data: padded) else {
-                completion(APDUResponse(data: [], sw1: 0, sw2: 0), PassportReaderError.secureMessagingError)
-                return
-            }
-            
-            let val = [0x01] + encrypted
-            do87 = [0x87] + encodeASN1Length(val.count) + val
-        }
-        
-        // 3. Expected response length DO97
-        var do97: [UInt8] = []
-        if let le = command.le {
-            let val = encodeLe(le)
-            do97 = [0x97] + encodeASN1Length(val.count) + val
-        }
-        
-        // 4. Build MAC
-        // Header = CLA masked (0x0C) || INS || P1 || P2
-        let smCla = command.cla | 0x0C
-        let header = [smCla, command.ins, command.p1, command.p2]
-        let paddedHeader = PassportCrypto.padISO9797(header)
-        
-        let macInput = ssc + paddedHeader + do87 + do97
-        let mac = PassportCrypto.mac3(macInput, key: kSmac)
-        let do8E = [0x8E, 0x08] + mac
-        
-        let finalData = do87 + do97 + do8E
-        
-        // Send secure APDU
+
         let nfcAPDU = NFCISO7816APDU(
-            instructionClass: smCla,
-            instructionCode: command.ins,
-            p1Parameter: command.p1,
-            p2Parameter: command.p2,
-            data: Data(finalData),
-            expectedResponseLength: 256
+            instructionClass: wrapped.cla,
+            instructionCode: wrapped.ins,
+            p1Parameter: wrapped.p1,
+            p2Parameter: wrapped.p2,
+            data: Data(wrapped.data),
+            expectedResponseLength: wrapped.le ?? 256
         )
-        
-        tag.sendCommand(apdu: nfcAPDU) { [weak self] data, sw1, sw2, error in
-            guard let self = self else { return }
+
+        tag.sendCommand(apdu: nfcAPDU) { data, sw1, sw2, error in
             if let error = error {
                 completion(APDUResponse(data: [], sw1: sw1, sw2: sw2), error)
                 return
             }
-            
-            // 5. Decrypt Secure Response
-            self.incrementSSC(&self.ssc)
-            
-            let respBytes = Array(data)
-            
-            // Verify MAC
-            // Parse TLV elements from response
-            let responseNodes = ASN1Parser.parse(bytes: respBytes)
-            
-            guard let macNode = ASN1Parser.findNode(tag: 0x8E, in: responseNodes) else {
+            guard let unwrapped = channel.unwrapResponse(data: Array(data), sw1: sw1, sw2: sw2) else {
                 completion(APDUResponse(data: [], sw1: sw1, sw2: sw2), PassportReaderError.secureMessagingError)
                 return
             }
-            
-            // Calculate expected MAC = Mac3(SSC || DO87 || DO99)
-            var macTarget: [UInt8] = []
-            var node87Bytes: [UInt8] = []
-            var node99Bytes: [UInt8] = []
-            
-            if let node87 = ASN1Parser.findNode(tag: 0x87, in: responseNodes) {
-                node87Bytes = [0x87] + self.encodeASN1Length(node87.length) + node87.value
-            }
-            if let node99 = ASN1Parser.findNode(tag: 0x99, in: responseNodes) {
-                node99Bytes = [0x99] + self.encodeASN1Length(node99.length) + node99.value
-            }
-            
-            macTarget = self.ssc + node87Bytes + node99Bytes
-            let calculatedMac = PassportCrypto.mac3(macTarget, key: self.kSmac)
-            
-            guard macNode.value == calculatedMac else {
-                completion(APDUResponse(data: [], sw1: sw1, sw2: sw2), PassportReaderError.secureMessagingError)
-                return
-            }
-            
-            // Extract status
-            var respSw1 = sw1
-            var respSw2 = sw2
-            if let node99 = ASN1Parser.findNode(tag: 0x99, in: responseNodes) {
-                if node99.value.count == 2 {
-                    respSw1 = node99.value[0]
-                    respSw2 = node99.value[1]
-                }
-            }
-            
-            // Decrypt DO87
-            var decryptedData: [UInt8] = []
-            if let node87 = ASN1Parser.findNode(tag: 0x87, in: responseNodes) {
-                // Skip the first indicator byte (usually 0x01)
-                let encryptedData = Array(node87.value[1..<node87.value.count])
-                
-                guard let iv = PassportCrypto.encrypt3DESECB(key: self.kSenc, data: self.ssc) else {
-                    completion(APDUResponse(data: [], sw1: respSw1, sw2: respSw2), PassportReaderError.secureMessagingError)
-                    return
-                }
-                
-                guard let decrypted = PassportCrypto.decrypt3DESCBC(key: self.kSenc, iv: iv, data: encryptedData) else {
-                    completion(APDUResponse(data: [], sw1: respSw1, sw2: respSw2), PassportReaderError.secureMessagingError)
-                    return
-                }
-                
-                decryptedData = PassportCrypto.unpadISO9797(decrypted)
-            }
-            
-            completion(APDUResponse(data: decryptedData, sw1: respSw1, sw2: respSw2), nil)
+            completion(unwrapped, nil)
         }
     }
-    
-    private func incrementSSC(_ ssc: inout [UInt8]) {
-        for i in (0..<8).reversed() {
-            if ssc[i] == 0xFF {
-                ssc[i] = 0x00
-            } else {
-                ssc[i] += 1
-                break
-            }
-        }
-    }
-    
-    private func encodeASN1Length(_ length: Int) -> [UInt8] {
-        if length < 128 {
-            return [UInt8(length)]
-        } else if length < 256 {
-            return [0x81, UInt8(length)]
-        } else {
-            return [0x82, UInt8((length >> 8) & 0xFF), UInt8(length & 0xFF)]
-        }
-    }
-    
-    private func encodeLe(_ le: Int) -> [UInt8] {
-        if le < 256 {
-            return [UInt8(le)]
-        } else {
-            return [UInt8((le >> 8) & 0xFF), UInt8(le & 0xFF)]
-        }
-    }
-    
+
     private func updateProgress(_ message: String, progress: Double) {
         DispatchQueue.main.async { [weak self] in
             self?.session?.alertMessage = "\(message)\n\n"
