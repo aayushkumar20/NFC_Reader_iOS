@@ -1,7 +1,7 @@
 import Foundation
 
 public struct ParsedMRZ {
-    public let documentType: String // "Passport", "ID Card", "Visa", or "Unknown"
+    public let documentType: String // "Passport", "ID Card", "Visa", or "Document"
     public let documentNumber: String
     public let birthDate: Date?
     public let birthDateString: String // YYMMDD
@@ -14,10 +14,46 @@ public struct ParsedMRZ {
     public let gender: String
     public let personalNumber: String?
     public let rawString: String
+    public let checkDigitResults: [String: Bool]
+    public let isValid: Bool
+
+    public init(
+        documentType: String,
+        documentNumber: String,
+        birthDate: Date?,
+        birthDateString: String,
+        expiryDate: Date?,
+        expiryDateString: String,
+        firstName: String,
+        lastName: String,
+        nationality: String,
+        issuingCountry: String,
+        gender: String,
+        personalNumber: String?,
+        rawString: String,
+        checkDigitResults: [String: Bool] = [:],
+        isValid: Bool = true
+    ) {
+        self.documentType = documentType
+        self.documentNumber = documentNumber
+        self.birthDate = birthDate
+        self.birthDateString = birthDateString
+        self.expiryDate = expiryDate
+        self.expiryDateString = expiryDateString
+        self.firstName = firstName
+        self.lastName = lastName
+        self.nationality = nationality
+        self.issuingCountry = issuingCountry
+        self.gender = gender
+        self.personalNumber = personalNumber
+        self.rawString = rawString
+        self.checkDigitResults = checkDigitResults
+        self.isValid = isValid
+    }
 }
 
 public class MRZParser {
-    
+
     public static func cleanNumeric(_ input: String) -> String {
         var result = ""
         for char in input.uppercased() {
@@ -30,12 +66,12 @@ public class MRZParser {
             case "G": result.append("6")
             case "T": result.append("7")
             case let c where c.isNumber: result.append(c)
-            default: break // ignore or skip
+            default: break
             }
         }
         return result
     }
-    
+
     public static func cleanAlpha(_ input: String) -> String {
         return input.uppercased().map { char -> String in
             switch char {
@@ -48,7 +84,23 @@ public class MRZParser {
             }
         }.joined()
     }
-    
+
+    public static func verifyCheckDigit(field: String, checkChar: String) -> Bool {
+        let trimmed = checkChar.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmed.count == 1 else { return false }
+        if trimmed == "<" {
+            // Optional empty field may use '<' as filler check digit
+            return field.allSatisfy { $0 == "<" }
+        }
+        return PassportCrypto.mrzCheckDigit(field) == trimmed
+    }
+
+    private static func substring(_ str: String, _ start: Int, _ length: Int) -> String {
+        let chars = Array(str)
+        guard start >= 0, start + length <= chars.count else { return "" }
+        return String(chars[start..<(start + length)])
+    }
+
     private static func parseNames(_ nameField: String) -> (lastName: String, firstName: String) {
         let components = nameField.components(separatedBy: "<<")
         let lastName = components.first?.replacingOccurrences(of: "<", with: " ").trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
@@ -58,14 +110,14 @@ public class MRZParser {
         }
         return (lastName, firstName)
     }
-    
+
     private static func parseDate(yyyymmdd: String) -> Date? {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyyMMdd"
         formatter.timeZone = TimeZone(secondsFromGMT: 0)
         return formatter.date(from: yyyymmdd)
     }
-    
+
     public static func parseBirthDate(_ yy: String, mm: String, dd: String) -> Date? {
         guard let yearVal = Int(cleanNumeric(yy)) else { return nil }
         let currentYear = Calendar.current.component(.year, from: Date()) % 100
@@ -73,22 +125,21 @@ public class MRZParser {
         let yyyy = String(format: "%04d", century + yearVal)
         return parseDate(yyyymmdd: yyyy + cleanNumeric(mm) + cleanNumeric(dd))
     }
-    
+
     public static func parseExpiryDate(_ yy: String, mm: String, dd: String) -> Date? {
         guard let yearVal = Int(cleanNumeric(yy)) else { return nil }
         let century = yearVal < 80 ? 2000 : 1900
         let yyyy = String(format: "%04d", century + yearVal)
         return parseDate(yyyymmdd: yyyy + cleanNumeric(mm) + cleanNumeric(dd))
     }
-    
+
     public static func parse(lines: [String]) -> ParsedMRZ? {
         let cleanLines = lines.map { $0.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: " ", with: "") }
-        
-        // Try to identify format based on lines count and line lengths
+
         if cleanLines.count == 2 {
             let line1 = cleanLines[0]
             let line2 = cleanLines[1]
-            
+
             if line1.count == 44 && line2.count == 44 {
                 return parseTD3(line1: line1, line2: line2)
             } else if line1.count == 36 && line2.count == 36 {
@@ -98,56 +149,57 @@ public class MRZParser {
             let line1 = cleanLines[0]
             let line2 = cleanLines[1]
             let line3 = cleanLines[2]
-            
+
             if line1.count == 30 && line2.count == 30 && line3.count == 30 {
                 return parseTD1(line1: line1, line2: line2, line3: line3)
             }
         }
-        
-        // Fallback: try to see if we can join them or if there was a line split
+
         return nil
     }
-    
-    // TD3 Format - 2 lines, 44 characters (Standard Passport)
+
+    // TD3 Format - 2 lines, 44 characters (Passports, Visas, Residence Cards)
     private static func parseTD3(line1: String, line2: String) -> ParsedMRZ? {
-        // Line 1: Type (2) + Issuing Country (3) + Names (39)
-        let docType = String(line1.prefix(2))
-        let typeStr: String
-        if docType.hasPrefix("P") {
-            typeStr = "Passport"
-        } else if docType.hasPrefix("V") {
-            typeStr = "Visa"
-        } else if docType.hasPrefix("I") || docType.hasPrefix("A") || docType.hasPrefix("C") {
-            typeStr = "ID Card"
-        } else {
-            typeStr = "Document"
-        }
-        
-        let issuingCountry = cleanAlpha(String(line1.prefix(5).suffix(3)))
-        let namesField = String(line1.suffix(39))
+        guard line1.count == 44, line2.count == 44 else { return nil }
+
+        let docType = substring(line1, 0, 2)
+        let typeStr = classifyDocumentType(docType)
+
+        let issuingCountry = cleanAlpha(substring(line1, 2, 3))
+        let namesField = substring(line1, 5, 39)
         let (lastName, firstName) = parseNames(namesField)
-        
-        // Line 2: DocNum (9) + CheckDigit (1) + Nationality (3) + BirthDate (6) + CheckDigit (1) + Gender (1) + ExpiryDate (6) + CheckDigit (1) + Optional (14) + CheckDigit (1) + OverallCheckDigit (1)
-        guard line2.count >= 44 else { return nil }
-        let docNum = String(line2.prefix(9)).replacingOccurrences(of: "<", with: "")
-        let nationality = cleanAlpha(String(line2.prefix(13).suffix(3)))
-        
-        let dobStr = String(line2.prefix(19).suffix(6))
-        let dobYY = String(dobStr.prefix(2))
-        let dobMM = String(dobStr.suffix(4).prefix(2))
-        let dobDD = String(dobStr.suffix(2))
-        let birthDate = parseBirthDate(dobYY, mm: dobMM, dd: dobDD)
-        
-        let gender = String(line2.prefix(21).suffix(1)).uppercased()
-        
-        let doeStr = String(line2.prefix(27).suffix(6))
-        let doeYY = String(doeStr.prefix(2))
-        let doeMM = String(doeStr.suffix(4).prefix(2))
-        let doeDD = String(doeStr.suffix(2))
-        let expiryDate = parseExpiryDate(doeYY, mm: doeMM, dd: doeDD)
-        
-        let personalNum = String(line2.suffix(16).prefix(14)).replacingOccurrences(of: "<", with: "")
-        
+
+        // Line 2: DocNum(0..9) CD(9) Nat(10..13) DOB(13..19) CD(19) Sex(20) DOE(21..27) CD(27) Optional(28..42) CD(42) Composite(43)
+        let docNumRaw = substring(line2, 0, 9)
+        let docNumCD = substring(line2, 9, 1)
+        let docNum = docNumRaw.replacingOccurrences(of: "<", with: "")
+        let nationality = cleanAlpha(substring(line2, 10, 3))
+
+        let dobStr = substring(line2, 13, 6)
+        let dobCD = substring(line2, 19, 1)
+        let birthDate = parseBirthDate(substring(dobStr, 0, 2), mm: substring(dobStr, 2, 2), dd: substring(dobStr, 4, 2))
+
+        let gender = substring(line2, 20, 1).uppercased()
+
+        let doeStr = substring(line2, 21, 6)
+        let doeCD = substring(line2, 27, 1)
+        let expiryDate = parseExpiryDate(substring(doeStr, 0, 2), mm: substring(doeStr, 2, 2), dd: substring(doeStr, 4, 2))
+
+        let optionalRaw = substring(line2, 28, 14)
+        let optionalCD = substring(line2, 42, 1)
+        let compositeCD = substring(line2, 43, 1)
+        let personalNum = optionalRaw.replacingOccurrences(of: "<", with: "")
+
+        let compositeInput = docNumRaw + docNumCD + dobStr + dobCD + doeStr + doeCD + optionalRaw + optionalCD
+        let checks: [String: Bool] = [
+            "documentNumber": verifyCheckDigit(field: docNumRaw, checkChar: docNumCD),
+            "birthDate": verifyCheckDigit(field: dobStr, checkChar: dobCD),
+            "expiryDate": verifyCheckDigit(field: doeStr, checkChar: doeCD),
+            "optionalData": verifyCheckDigit(field: optionalRaw, checkChar: optionalCD),
+            "composite": verifyCheckDigit(field: compositeInput, checkChar: compositeCD)
+        ]
+        let isValid = checks.values.allSatisfy { $0 }
+
         return ParsedMRZ(
             documentType: typeStr,
             documentNumber: docNum,
@@ -161,44 +213,63 @@ public class MRZParser {
             issuingCountry: issuingCountry,
             gender: gender == "M" || gender == "F" ? gender : "X",
             personalNumber: personalNum.isEmpty ? nil : personalNum,
-            rawString: line1 + "\n" + line2
+            rawString: line1 + "\n" + line2,
+            checkDigitResults: checks,
+            isValid: isValid
         )
     }
-    
-    // TD1 Format - 3 lines, 30 characters (Standard ID Card)
+
+    // TD1 Format - 3 lines, 30 characters (Standard ID Cards, Residence Permits)
     private static func parseTD1(line1: String, line2: String, line3: String) -> ParsedMRZ? {
-        // Line 1: Type (2) + Issuing Country (3) + DocNum (9) + Check (1) + Optional (15)
-        let docType = String(line1.prefix(2))
-        let issuingCountry = cleanAlpha(String(line1.prefix(5).suffix(3)))
-        let docNum = String(line1.prefix(14).suffix(9)).replacingOccurrences(of: "<", with: "")
-        
-        // Line 2: BirthDate (6) + Check (1) + Gender (1) + ExpiryDate (6) + Check (1) + Nationality (3) + Optional (11) + OverallCheck (1)
-        let dobStr = String(line2.prefix(6))
-        let dobYY = String(dobStr.prefix(2))
-        let dobMM = String(dobStr.suffix(4).prefix(2))
-        let dobDD = String(dobStr.suffix(2))
-        let birthDate = parseBirthDate(dobYY, mm: dobMM, dd: dobDD)
-        
-        let gender = String(line2.prefix(8).suffix(1)).uppercased()
-        
-        let doeStr = String(line2.prefix(14).suffix(6))
-        let doeYY = String(doeStr.prefix(2))
-        let doeMM = String(doeStr.suffix(4).prefix(2))
-        let doeDD = String(doeStr.suffix(2))
-        let expiryDate = parseExpiryDate(doeYY, mm: doeMM, dd: doeDD)
-        
-        let nationality = cleanAlpha(String(line2.prefix(18).suffix(3)))
-        
-        // Line 3: Name (30)
-        let (lastName, firstName) = parseNames(line3)
-        
-        let typeStr: String
-        if docType.hasPrefix("I") || docType.hasPrefix("A") || docType.hasPrefix("C") {
-            typeStr = "ID Card"
-        } else {
-            typeStr = "Document"
+        guard line1.count == 30, line2.count == 30, line3.count == 30 else { return nil }
+
+        let docType = substring(line1, 0, 2)
+        let issuingCountry = cleanAlpha(substring(line1, 2, 3))
+        var docNumRaw = substring(line1, 5, 9)
+        var docNumCD = substring(line1, 14, 1)
+        let optional1 = substring(line1, 15, 15)
+
+        // ICAO 9303 extended document number (> 9 chars): docNumCD == '<' and continuation is in optional1
+        var docNumExtended = docNumRaw
+        if docNumCD == "<" {
+            let optTrim = optional1.trimmingCharacters(in: CharacterSet(charactersIn: "<"))
+            if optTrim.count >= 2 {
+                docNumExtended = docNumRaw + String(optTrim.dropLast())
+                docNumCD = String(optTrim.suffix(1))
+                docNumRaw = docNumExtended
+            }
         }
-        
+        let docNum = docNumExtended.replacingOccurrences(of: "<", with: "")
+
+        let dobStr = substring(line2, 0, 6)
+        let dobCD = substring(line2, 6, 1)
+        let birthDate = parseBirthDate(substring(dobStr, 0, 2), mm: substring(dobStr, 2, 2), dd: substring(dobStr, 4, 2))
+
+        let gender = substring(line2, 7, 1).uppercased()
+
+        let doeStr = substring(line2, 8, 6)
+        let doeCD = substring(line2, 14, 1)
+        let expiryDate = parseExpiryDate(substring(doeStr, 0, 2), mm: substring(doeStr, 2, 2), dd: substring(doeStr, 4, 2))
+
+        let nationality = cleanAlpha(substring(line2, 15, 3))
+        let optional2 = substring(line2, 18, 11)
+        let compositeCD = substring(line2, 29, 1)
+
+        let (lastName, firstName) = parseNames(line3)
+        let typeStr = classifyDocumentType(docType)
+
+        let rawDocField = substring(line1, 5, 10) // docNum(9) + CD(1)
+        let compositeInput = rawDocField + optional1 + dobStr + dobCD + doeStr + doeCD + optional2
+        let checks: [String: Bool] = [
+            "documentNumber": verifyCheckDigit(field: docNumRaw, checkChar: docNumCD),
+            "birthDate": verifyCheckDigit(field: dobStr, checkChar: dobCD),
+            "expiryDate": verifyCheckDigit(field: doeStr, checkChar: doeCD),
+            "composite": verifyCheckDigit(field: compositeInput, checkChar: compositeCD)
+        ]
+        let isValid = checks.values.allSatisfy { $0 }
+
+        let optCombined = (optional1 + optional2).replacingOccurrences(of: "<", with: "")
+
         return ParsedMRZ(
             documentType: typeStr,
             documentNumber: docNum,
@@ -211,47 +282,52 @@ public class MRZParser {
             nationality: nationality,
             issuingCountry: issuingCountry,
             gender: gender == "M" || gender == "F" ? gender : "X",
-            personalNumber: nil,
-            rawString: line1 + "\n" + line2 + "\n" + line3
+            personalNumber: optCombined.isEmpty ? nil : optCombined,
+            rawString: line1 + "\n" + line2 + "\n" + line3,
+            checkDigitResults: checks,
+            isValid: isValid
         )
     }
-    
-    // TD2 Format - 2 lines, 36 characters (older ID Card / Visas)
+
+    // TD2 Format - 2 lines, 36 characters (Visas & Older ID Cards)
     private static func parseTD2(line1: String, line2: String) -> ParsedMRZ? {
-        let docType = String(line1.prefix(2))
-        let issuingCountry = cleanAlpha(String(line1.prefix(5).suffix(3)))
-        let namesField = String(line1.suffix(31))
+        guard line1.count == 36, line2.count == 36 else { return nil }
+
+        let docType = substring(line1, 0, 2)
+        let issuingCountry = cleanAlpha(substring(line1, 2, 3))
+        let namesField = substring(line1, 5, 31)
         let (lastName, firstName) = parseNames(namesField)
-        
-        // Line 2: DocNum (9) + CheckDigit (1) + Nationality (3) + BirthDate (6) + Check (1) + Gender (1) + ExpiryDate (6) + Check (1) + Optional (7) + Check (1)
-        let docNum = String(line2.prefix(9)).replacingOccurrences(of: "<", with: "")
-        let nationality = cleanAlpha(String(line2.prefix(13).suffix(3)))
-        
-        let dobStr = String(line2.prefix(19).suffix(6))
-        let dobYY = String(dobStr.prefix(2))
-        let dobMM = String(dobStr.suffix(4).prefix(2))
-        let dobDD = String(dobStr.suffix(2))
-        let birthDate = parseBirthDate(dobYY, mm: dobMM, dd: dobDD)
-        
-        let gender = String(line2.prefix(21).suffix(1)).uppercased()
-        
-        let doeStr = String(line2.prefix(27).suffix(6))
-        let doeYY = String(doeStr.prefix(2))
-        let doeMM = String(doeStr.suffix(4).prefix(2))
-        let doeDD = String(doeStr.suffix(2))
-        let expiryDate = parseExpiryDate(doeYY, mm: doeMM, dd: doeDD)
-        
-        let typeStr: String
-        if docType.hasPrefix("V") {
-            typeStr = "Visa"
-        } else if docType.hasPrefix("I") || docType.hasPrefix("A") || docType.hasPrefix("C") {
-            typeStr = "ID Card"
-        } else {
-            typeStr = "Document"
-        }
-        
+
+        let docNumRaw = substring(line2, 0, 9)
+        let docNumCD = substring(line2, 9, 1)
+        let docNum = docNumRaw.replacingOccurrences(of: "<", with: "")
+        let nationality = cleanAlpha(substring(line2, 10, 3))
+
+        let dobStr = substring(line2, 13, 6)
+        let dobCD = substring(line2, 19, 1)
+        let birthDate = parseBirthDate(substring(dobStr, 0, 2), mm: substring(dobStr, 2, 2), dd: substring(dobStr, 4, 2))
+
+        let gender = substring(line2, 20, 1).uppercased()
+
+        let doeStr = substring(line2, 21, 6)
+        let doeCD = substring(line2, 27, 1)
+        let expiryDate = parseExpiryDate(substring(doeStr, 0, 2), mm: substring(doeStr, 2, 2), dd: substring(doeStr, 4, 2))
+
+        let optionalRaw = substring(line2, 28, 7)
+        let compositeCD = substring(line2, 35, 1)
+        let personalNum = optionalRaw.replacingOccurrences(of: "<", with: "")
+
+        let compositeInput = docNumRaw + docNumCD + dobStr + dobCD + doeStr + doeCD + optionalRaw
+        let checks: [String: Bool] = [
+            "documentNumber": verifyCheckDigit(field: docNumRaw, checkChar: docNumCD),
+            "birthDate": verifyCheckDigit(field: dobStr, checkChar: dobCD),
+            "expiryDate": verifyCheckDigit(field: doeStr, checkChar: doeCD),
+            "composite": verifyCheckDigit(field: compositeInput, checkChar: compositeCD)
+        ]
+        let isValid = checks.values.allSatisfy { $0 }
+
         return ParsedMRZ(
-            documentType: typeStr,
+            documentType: classifyDocumentType(docType),
             documentNumber: docNum,
             birthDate: birthDate,
             birthDateString: dobStr,
@@ -262,8 +338,22 @@ public class MRZParser {
             nationality: nationality,
             issuingCountry: issuingCountry,
             gender: gender == "M" || gender == "F" ? gender : "X",
-            personalNumber: nil,
-            rawString: line1 + "\n" + line2
+            personalNumber: personalNum.isEmpty ? nil : personalNum,
+            rawString: line1 + "\n" + line2,
+            checkDigitResults: checks,
+            isValid: isValid
         )
+    }
+
+    private static func classifyDocumentType(_ docType: String) -> String {
+        if docType.hasPrefix("P") {
+            return "Passport"
+        } else if docType.hasPrefix("V") {
+            return "Visa"
+        } else if docType.hasPrefix("I") || docType.hasPrefix("A") || docType.hasPrefix("C") {
+            return "ID Card"
+        } else {
+            return "Document"
+        }
     }
 }
