@@ -8,13 +8,17 @@
 		<data>
 		toHSHyUwJJDtzOyCUjuA7uwJsUw=
 		</data>
+		<key>Headers/ECMath.hpp</key>
+		<data>
+		mrnzNZikJMyIRJ1kt74CFwWmkd8=
+		</data>
 		<key>Headers/PassportCrypto.hpp</key>
 		<data>
-		U9hA6s31WJ9Hrjj88+LoJY+RCdU=
+		6JBUR0JvVx1ou7xMxswNCIwmncU=
 		</data>
 		<key>Headers/UniversalPassportReader-Swift.h</key>
 		<data>
-		2bS81isAIVrm/zlBWyFYXj8QtQ0=
+		OLqsyRA7OfuesjTlkonBee6MfE4=
 		</data>
 		<key>Headers/UniversalPassportReader.h</key>
 		<data>
@@ -22,51 +26,51 @@
 		</data>
 		<key>Headers/UniversalPassportReaderCore.h</key>
 		<data>
-		Bp7dz/THQQxEIDzC2RoOMOs8roU=
+		qrdDeSuHGyaEjpp1vS01F+0rajE=
 		</data>
 		<key>Info.plist</key>
 		<data>
-		ikFZTwS5bfwMtEgu6cJvrAyLS7g=
+		3nW91QM5qey9rfOG0QQzk10Kt38=
 		</data>
 		<key>Modules/UniversalPassportReader.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		pr4F21mbUGktQguWftquwd/0Fp8=
+		aNgf7JgSKIHl4PiVB3+G/k6vmHk=
 		</data>
 		<key>Modules/UniversalPassportReader.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		IxA/T5gZLtXl8BRxtqX0DdEjFp8=
+		g7c0AaMH72sVTQJRNEq53H/hOEM=
 		</data>
 		<key>Modules/UniversalPassportReader.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		/folk3ih7RiVBV2bM+tN/KXJy08=
+		qlRRXKQp4UXR7st74lHNFHxBa70=
 		</data>
 		<key>Modules/UniversalPassportReader.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		IxA/T5gZLtXl8BRxtqX0DdEjFp8=
+		g7c0AaMH72sVTQJRNEq53H/hOEM=
 		</data>
 		<key>Modules/UniversalPassportReader.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		+AYXAFCPMQ+BxCo72nS97mQn5O0=
+		XI09n7M6tN4kjaQ+gwn+UU/vk2U=
 		</data>
 		<key>Modules/UniversalPassportReader.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		pr4F21mbUGktQguWftquwd/0Fp8=
+		aNgf7JgSKIHl4PiVB3+G/k6vmHk=
 		</data>
 		<key>Modules/UniversalPassportReader.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		tXSOknTPuOQNAS9URO7evRoluLc=
+		jtOu+bJTHotPvmGzGewcNjn3vpM=
 		</data>
 		<key>Modules/UniversalPassportReader.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		3o8Z9r2XUqqthB+ZyZrToUMmbj4=
+		9wkYmE5JEdJjd3VlKA4xLhOmwig=
 		</data>
 		<key>Modules/UniversalPassportReader.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		tXSOknTPuOQNAS9URO7evRoluLc=
+		jtOu+bJTHotPvmGzGewcNjn3vpM=
 		</data>
 		<key>Modules/UniversalPassportReader.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		Xb0cNU1q2AWnZQqwXcK5odxTh+E=
+		3Jc6GA1EgUelV5f6J9AGRVicT70=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -82,18 +86,25 @@
 			Oe/LdLlZU1bS4luowN0wO9aY28v4TkO1eeXXCcUhHwI=
 			</data>
 		</dict>
+		<key>Headers/ECMath.hpp</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+ez1f8ilWsbGFSVYSOTsQpwY7oD+RDyZKtiu4Gq60BI=
+			</data>
+		</dict>
 		<key>Headers/PassportCrypto.hpp</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			8fCCqeUzcgEi9EjrHo5jdBKllQa1brJI7RrSPnpvdxk=
+			PfesK7LLjJBVr07QRNumUMuVOlCArR1yWsVxOBXqsOs=
 			</data>
 		</dict>
 		<key>Headers/UniversalPassportReader-Swift.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			IK4FsGZ1lJl2UHCy7v+ej0WLoKSPbQc3O9yjKx5InLk=
+			8+WO2Tadbgv8Lur2Fy1aLQImpTOnacU1ttWgK2Xw2bI=
 			</data>
 		</dict>
 		<key>Headers/UniversalPassportReader.h</key>
@@ -107,77 +118,77 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			KsKs1rleP7PbLfayD77PzHdMI96a4dma2PYgTiATmOE=
+			4fNkdvLOLYR00TjdMJ1khHpiH9pMZYlbGpfVTrnBATI=
 			</data>
 		</dict>
 		<key>Modules/UniversalPassportReader.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ODqnGC1AdKXDfjoAVaVOawIPFKcmjljwGSjXKYbSUsY=
+			s1P7wgWHYPG3hG9rudQxEX2B+VKsPeXXtVWKrBWswdo=
 			</data>
 		</dict>
 		<key>Modules/UniversalPassportReader.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			q2/QUZXwSpHzoZmJyopUhHuOgkcJGsqgsDpFSem9uvE=
+			TpUH4WS6xegz60PI/YbX5sePczihe4uDNsAaW9voy9o=
 			</data>
 		</dict>
 		<key>Modules/UniversalPassportReader.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			o6rccqo/rqF90FdpZ/o65+LrIPQahMd8XIs1L9WcI+k=
+			/fGlk5Kto8s+6V0kNQg6ISdFL+c46dc9kpZXrB3rfRw=
 			</data>
 		</dict>
 		<key>Modules/UniversalPassportReader.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			q2/QUZXwSpHzoZmJyopUhHuOgkcJGsqgsDpFSem9uvE=
+			TpUH4WS6xegz60PI/YbX5sePczihe4uDNsAaW9voy9o=
 			</data>
 		</dict>
 		<key>Modules/UniversalPassportReader.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			u930hA40w5wXMniFvsiv5F/TUSFzeWjwhD2kotXu2No=
+			KzWQ5eAZXxgRxRFT9WuqXlZg9grms8tVityNW6n6Mrs=
 			</data>
 		</dict>
 		<key>Modules/UniversalPassportReader.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ODqnGC1AdKXDfjoAVaVOawIPFKcmjljwGSjXKYbSUsY=
+			s1P7wgWHYPG3hG9rudQxEX2B+VKsPeXXtVWKrBWswdo=
 			</data>
 		</dict>
 		<key>Modules/UniversalPassportReader.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			IGWzDlMX85DJep3rnPT2TlxEpnSEbCDRR0Bpdu4Z9Kc=
+			AR2OP1y6Ig2/mEj8uX75m2Z0ZIHx2WCpwA8aVy5fFjc=
 			</data>
 		</dict>
 		<key>Modules/UniversalPassportReader.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			mVip75HjjMINtyfLKpF/eZvwK9FIFdvI8B4cAeAvZCg=
+			M1aIkBAz3XiCsTyeLAAQma+DswqjXc/S8++686uhz6U=
 			</data>
 		</dict>
 		<key>Modules/UniversalPassportReader.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			IGWzDlMX85DJep3rnPT2TlxEpnSEbCDRR0Bpdu4Z9Kc=
+			AR2OP1y6Ig2/mEj8uX75m2Z0ZIHx2WCpwA8aVy5fFjc=
 			</data>
 		</dict>
 		<key>Modules/UniversalPassportReader.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			nmqAP5Qrc1Tj62dk5sJluh3GB/9Cqc/wSDEG0olZ1x4=
+			2zkYxUKnz9PnjTxxWExJJSfnIlmMwE5mNtiYjtZ/Noc=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

@@ -39,23 +39,55 @@ The library employs a hybrid architecture, combining the portability, speed, and
 ### 1. High-Performance C++ Core Engine
 Located under `UniversalPassportReader/Sources/UniversalPassportReaderCore/`:
 * **`Crypto/PassportCrypto` ([.hpp](UniversalPassportReader/Sources/UniversalPassportReaderCore/Crypto/PassportCrypto.hpp) / [.cpp](UniversalPassportReader/Sources/UniversalPassportReaderCore/Crypto/PassportCrypto.cpp))**:
-  * **Basic Access Control (BAC)**: Key derivation function (KDF) using SHA-1 hashing of the document number, birth date, and expiry date.
-  * **Mutual Authentication**: Handshake matching ICAO specifications. Uses Triple-DES CBC mode for challenge encryption and ISO 9797-1 MAC Algorithm 3 (Retail MAC) for checksum integrity.
-  * **Secure Messaging**: ISO 7816-4 secure transmission wrapper keeping track of the 8-byte Send Sequence Counter (SSC).
+  * **Hashing**: SHA-1, SHA-256, SHA-384, and SHA-512 via CommonCrypto.
+  * **Basic Access Control (BAC)**: Key derivation function (KDF) with ICAO Doc 9303 **DES odd parity adjustment**, Triple-DES CBC/ECB, and ISO 9797-1 MAC Algorithm 3 (Retail MAC).
+  * **PACE / AES Cryptography**: AES-128/192/256 CBC/ECB, **RFC 4493 AES-CMAC**, and generic ICAO Doc 9303 KDF (`c=1` enc, `c=2` mac, `c=3` PACE `K_pi`).
+* **`Crypto/ECMath` ([.hpp](UniversalPassportReader/Sources/UniversalPassportReaderCore/Crypto/ECMath.hpp) / [.cpp](UniversalPassportReader/Sources/UniversalPassportReaderCore/Crypto/ECMath.cpp))**:
+  * Zero-dependency arbitrary-precision EC, DH, and RSA engine.
+  * **All 7 ICAO Elliptic Curves** for PACE-ECDH-GM & ECDSA: **NIST P-256 / P-384 / P-521** and **Brainpool P256r1 / P320r1 / P384r1 / P512r1** (note: Apple CryptoKit does not support Brainpool).
+  * **MODP DH Groups** (1024-bit & 2048-bit) for PACE-DH-GM and raw RSA modular exponentiation for ISO/IEC 9796-2 Active Authentication.
 * **`NFC/ASN1Parser` ([.hpp](UniversalPassportReader/Sources/UniversalPassportReaderCore/NFC/ASN1Parser.hpp) / [.cpp](UniversalPassportReader/Sources/UniversalPassportReaderCore/NFC/ASN1Parser.cpp))**:
-  * **BER-TLV Parsing**: Native Tag-Length-Value decoder capable of reading short and long form ASN.1 structures recursively.
-  * **Biometric Extractor**: Scans files for standard magic image headers (`FF D8 FF` for JPEG, and JPEG 2000 headers) to isolate raw biometric face photos.
+  * **BER-TLV Parsing**: Recursive short/long-form ASN.1 decoder.
+  * **Biometric Extractor**: Scans files for JPEG (`FF D8 FF`) and JPEG 2000 headers to isolate raw biometric face photos.
 * **`UniversalPassportReaderCore` ([.h](UniversalPassportReader/Sources/UniversalPassportReaderCore/include/UniversalPassportReaderCore.h) / [.cpp](UniversalPassportReader/Sources/UniversalPassportReaderCore/UniversalPassportReaderCore.cpp))**:
-  * Provides C-linkage APIs to bridge C++ objects directly to Swift without requiring complex Objective-C++ files.
+  * C-linkage APIs bridging C++ crypto/EC/DH/RSA functions directly to Swift without Objective-C++.
 
 ### 2. Native Swift Platform Layer
-* **`MRZ/MRZScanner` & `MRZParser`**: Camera session capturing (`AVCaptureSession`) feeding frames into Apple's `Vision` API to OCR read standard machine-readable lines:
-  * **TD3**: 2 lines of 44 characters (Passports & Large Cards).
-  * **TD1**: 3 lines of 30 characters (Standard ID Cards).
-  * **TD2**: 2 lines of 36 characters (Visas & Identity Cards).
-  * *Note: The prefix check (such as strict "P" matching for TD3) has been removed to support any document prefix worldwide.*
-* **`NFC/PassportNFCReader`**: Coordinates `NFCTagReaderSession` from CoreNFC, triggers BAC mutual authentication via C++ bridging, and downloads `EF.DG1` and `EF.DG2` data groups. Supports custom credentials via `PassportAuthKey`.
-* **`UI Overlay`**: High-fidelity glassmorphic camera aligned boxes, haptic triggers, pulsing NFC circular loaders, and a details dashboard.
+* **`MRZ/MRZScanner` & `MRZParser`**: Camera OCR (`AVCaptureSession` + `Vision`) reading **TD3** (2×44), **TD1** (3×30, including extended document numbers), and **TD2** (2×36). Accepts **any document prefix worldwide** and validates OCR reads via **ICAO MRZ check digits** (document number, DOB, DOE, optional data, and composite check digit).
+* **`NFC/SecurityInfos` & `ASN1Parser`**: Parses `EF.CardAccess` (`PACEInfo` OIDs), `EF.COM` (available data groups), BER indefinite-length encodings, raw TLV bytes, and OIDs.
+* **`NFC/PACEProtocol` & `SecureMessaging`**: Implements **PACE-ECDH-GM** and **PACE-DH-GM** (`MSE:Set AT` with parameter ID `0x84` + `GA1`–`GA4` mutual authentication tokens) for **MRZ / CAN / PIN / PUK**, plus unified **3DES + Retail MAC** (8-byte SSC) and **AES-128/192/256 + truncated AES-CMAC** (16-byte SSC) secure messaging.
+* **`NFC/PassportNFCReader`**: Attempts **PACE first** (`EF.CardAccess`), gracefully falls back to **BAC** for MRZ credentials, reads `EF.COM`, `DG1`, `DG2`, optional `DG11`/`DG12`/`DG14`/`DG15`, and `EF.SOD`, then runs Passive and Active Authentication.
+* **`Auth/CSCACertificateStore`**: Thread-safe trust store loading **DER**, **PEM**, **ICAO Master Lists (`.ml` / `.mls` CMS `2.23.136.1.1.2`)**, and **PKD LDIF** files, with automatic bundle loading and strict CSCA-anchored X.509 validation.
+* **`Auth/PassiveAuthenticator`**: Parses `EF.SOD`, verifies hashes for all read data groups, checks `signedAttrs` `messageDigest`, verifies Document Signer CMS signatures (RSA PKCS#1 v1.5, RSA-PSS, ECDSA NIST & Brainpool), and checks the CSCA chain.
+* **`Auth/ActiveAuthenticator`**: Parses `EF.DG15` and verifies chip possession via **RSA (ISO/IEC 9796-2 Scheme 1)** or **ECDSA** (`r || s` / DER on NIST & Brainpool).
+* **`UI Overlay`**: Glassmorphic camera aligner, haptic triggers, pulsing NFC HUD, and results dashboard displaying auth protocol, MRZ check digit status, Passive Auth (`VERIFIED` / `NO CSCA` / `FAILED`), Active Auth (`PASSED` / `FAILED` / `N/A`), and read data groups.
+
+---
+
+## 🌍 Supported Protocols & Country Certificates
+
+| Layer | Supported |
+|---|---|
+| **Access Protocols** | **PACE-ECDH-GM** (preferred), **PACE-DH-GM**, **BAC** (automatic fallback for MRZ), Plain read |
+| **Credentials** | MRZ (TD1/TD2/TD3), **CAN** (via real PACE), Custom 16-byte hex keys, None/Plain |
+| **Ciphers & MACs** | AES-256/192/128-CBC + AES-CMAC, 3DES-CBC + Retail MAC (ISO 9797-1 Alg 3) |
+| **Elliptic Curves & DH** | NIST P-256, P-384, P-521; Brainpool P256r1, P320r1, P384r1, P512r1; MODP DH 1024/2048 |
+| **Validation & Auth** | MRZ Check Digits, **Passive Authentication (PA)** (`EF.SOD`), **Active Authentication (AA)** (`EF.DG15`) |
+| **Data Groups Read** | `EF.CardAccess`, `EF.COM`, `DG1`, `DG2`, optional `DG11`, `DG12`, `DG14`, `DG15`, `EF.SOD` |
+
+### Bundled CSCA Master List (Passive Authentication)
+`PassportReaderDemo` bundles the official **Dutch NPKD CSCA Master List** (`PassportReaderDemo/CSCA/NL_MASTERLIST.mls`, signed `09-11-2026`, **428 global CSCA self-signed root certificates**, **427** loaded by Apple's `SecCertificate` trust store), redistributed unaltered under **CC BY 4.0** from `npkd.nl` (see [ATTRIBUTION.md](PassportReaderDemo/CSCA/ATTRIBUTION.md)).
+
+To refresh `NL_MASTERLIST.mls` or add additional official Master Lists (e.g., from [ICAO PKD](https://pkddownload.icao.int/) or Germany BSI):
+```bash
+# Refresh the official Dutch Master List (<= 1x/day per npkd.nl terms)
+./scripts/update_csca_masterlist.sh --fetch-nl
+
+# Or install another downloaded .ml / .ldif / .pem / .der file
+./scripts/update_csca_masterlist.sh path/to/masterlist.ml
+```
+
+> **Scope note:** Restricted government **private keys** (CSCA/Document Signer signing keys and EAC Terminal Authentication CVC keys required for fingerprints/iris in `DG3`/`DG4`) are legally restricted to authorized border-control systems and are not included.
 
 ---
 
@@ -73,9 +105,9 @@ public enum PassportAuthKey: Hashable {
 ```
 
 ### Usage Options:
-* **`mrz`**: Standard BAC key derivation using the document number, birth date, and expiry date strings.
-* **`can`**: Derives keys from a 6-digit Card Access Number (CAN) printed on the front of ID cards.
-* **`customHex`**: Supply arbitrary 16-byte raw session keys directly as hexadecimal strings (`kEnc` and `kMac`).
+* **`mrz`**: Attempts PACE-GM first using the MRZ credentials, falling back automatically to BAC (3DES + Retail MAC) on older chips.
+* **`can`**: Authenticates via real PACE (ECDH-GM / DH-GM) using the 6-digit Card Access Number (CAN) printed on the front of ID cards and modern passports.
+* **`customHex`**: Supply arbitrary 16-byte raw BAC keys directly as hexadecimal strings (`kEnc` and `kMac`).
 * **`none`**: Bypasses the mutual authentication handshake and initiates plain, unencrypted ISO-7816 file reads.
 
 ### UI Integration Screenshot:
@@ -130,7 +162,7 @@ A standalone benchmarking script [benchmark.swift](benchmark.swift) is included 
 ### Run Benchmarks Locally:
 ```bash
 # Compile and run the benchmarks
-swiftc -o run_benchmarks benchmark.swift UniversalPassportReader/Sources/UniversalPassportReaderCore/UniversalPassportReaderCore.cpp UniversalPassportReader/Sources/UniversalPassportReaderCore/Crypto/PassportCrypto.cpp UniversalPassportReader/Sources/UniversalPassportReaderCore/NFC/ASN1Parser.cpp -lc++ -I UniversalPassportReader/Sources/UniversalPassportReaderCore -I UniversalPassportReader/Sources/UniversalPassportReaderCore/include
+swiftc -o run_benchmarks benchmark.swift UniversalPassportReader/Sources/UniversalPassportReaderCore/UniversalPassportReaderCore.cpp UniversalPassportReader/Sources/UniversalPassportReaderCore/Crypto/PassportCrypto.cpp UniversalPassportReader/Sources/UniversalPassportReaderCore/Crypto/ECMath.cpp UniversalPassportReader/Sources/UniversalPassportReaderCore/NFC/ASN1Parser.cpp -lc++ -I UniversalPassportReader/Sources/UniversalPassportReaderCore -I UniversalPassportReader/Sources/UniversalPassportReaderCore/include
 ./run_benchmarks
 ```
 
@@ -157,7 +189,7 @@ Two continuous integration workflows are configured under `.github/workflows/`:
 ### 1. Build, Test, and Performance Validation (`ci.yml`)
 Runs on every push or pull request to check:
 * **Code Quality**: Executes `swiftlint` to verify code-correctness and style compliance.
-* **Unit Testing**: Installs `xcodegen`, generates the Xcode framework structure, and executes the suite of **14 Unit Tests** (checking lenient parsed MRZ, hex converters, key derivations, check digit calculations) on the iOS Simulator target.
+* **Unit Testing**: Installs `xcodegen`, generates the Xcode framework structure, and executes the suite of **26 Unit Tests** (covering all 7 ICAO curves, RFC 4493 AES-CMAC vectors, PACE-ECDH-GM/DH-GM, 3DES/AES-256 secure messaging, MRZ check digit validation, `EF.CardAccess`/`EF.COM` parsing, ISO 9796-2 Active Authentication, Passive Authentication, and CSCA store checks) on the iOS Simulator target.
 * **Compilation**: Compiles the framework, packages the xcframework bundle, and builds the demo app target.
 * **Regression Check**: Automatically compiles and executes the core benchmarking utility to verify no logic or execution speed regressions were introduced.
 

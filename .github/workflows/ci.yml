@@ -74,6 +74,7 @@ jobs:
           swiftc -o run_benchmarks benchmark.swift \
             UniversalPassportReader/Sources/UniversalPassportReaderCore/UniversalPassportReaderCore.cpp \
             UniversalPassportReader/Sources/UniversalPassportReaderCore/Crypto/PassportCrypto.cpp \
+            UniversalPassportReader/Sources/UniversalPassportReaderCore/Crypto/ECMath.cpp \
             UniversalPassportReader/Sources/UniversalPassportReaderCore/NFC/ASN1Parser.cpp \
             -lc++ \
             -I UniversalPassportReader/Sources/UniversalPassportReaderCore \

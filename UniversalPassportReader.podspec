@@ -5,7 +5,8 @@ Pod::Spec.new do |spec|
   spec.description  = <<-DESC
                       A premium, production-grade iOS framework built from scratch with zero external dependencies
                       to read and verify NFC-enabled electronic passports (ePassports) and identity cards (eIDs).
-                      Implements ICAO Doc 9303 Part 11 protocols, BAC, CAN derivation, and TLV parsing.
+                      Implements ICAO Doc 9303 Part 11 protocols: BAC, PACE (ECDH-GM/DH-GM, AES-128/192/256,
+                      NIST & Brainpool curves), Passive Authentication, Active Authentication, and MRZ validation.
                       DESC
   spec.homepage     = "https://github.com/aayushkumar20/NFC_Reader_iOS"
   spec.license      = { :type => "MIT", :file => "LICENSE" }

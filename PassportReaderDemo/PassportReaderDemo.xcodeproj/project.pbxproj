@@ -11,6 +11,8 @@
 		000000000000000000000202 /* PassportReaderDemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000201 /* PassportReaderDemoApp.swift */; };
 		000000000000000000000502 /* UniversalPassportReader.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000000501 /* UniversalPassportReader.xcframework */; };
 		000000000000000000000503 /* UniversalPassportReader.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000000501 /* UniversalPassportReader.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		000000000000000000000602 /* NL_MASTERLIST.mls in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000601 /* NL_MASTERLIST.mls */; };
+		000000000000000000000604 /* ATTRIBUTION.md in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000603 /* ATTRIBUTION.md */; };
 /* End PBXBuildFile */
 
 /* Begin PBXCopyFilesBuildPhase */
@@ -34,6 +36,8 @@
 		000000000000000000000301 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		000000000000000000000401 /* PassportReaderDemo.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PassportReaderDemo.entitlements; sourceTree = "<group>"; };
 		000000000000000000000501 /* UniversalPassportReader.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = UniversalPassportReader.xcframework; path = ../UniversalPassportReader.xcframework; sourceTree = "<group>"; };
+		000000000000000000000601 /* NL_MASTERLIST.mls */ = {isa = PBXFileReference; lastKnownFileType = file; path = NL_MASTERLIST.mls; sourceTree = "<group>"; };
+		000000000000000000000603 /* ATTRIBUTION.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = ATTRIBUTION.md; sourceTree = "<group>"; };
 /* End PBXFileReference */
 
 /* Begin PBXFrameworksBuildPhase */
@@ -64,7 +68,17 @@
 				000000000000000000000101 /* ContentView.swift */,
 				000000000000000000000301 /* Info.plist */,
 				000000000000000000000401 /* PassportReaderDemo.entitlements */,
+				000000000000000000000600 /* CSCA */,
 			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000600 /* CSCA */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000601 /* NL_MASTERLIST.mls */,
+				000000000000000000000603 /* ATTRIBUTION.md */,
+			);
+			path = CSCA;
 			sourceTree = "<group>";
 		};
 		000000000000000000000005 /* Frameworks */ = {
@@ -142,6 +156,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				000000000000000000000602 /* NL_MASTERLIST.mls in Resources */,
+				000000000000000000000604 /* ATTRIBUTION.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
