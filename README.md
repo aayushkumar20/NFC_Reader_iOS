@@ -72,8 +72,8 @@ Located under `UniversalPassportReader/Sources/UniversalPassportReaderCore/`:
 | **Credentials** | MRZ (TD1/TD2/TD3), **CAN** (via real PACE), Custom 16-byte hex keys, None/Plain |
 | **Ciphers & MACs** | AES-256/192/128-CBC + AES-CMAC, 3DES-CBC + Retail MAC (ISO 9797-1 Alg 3) |
 | **Elliptic Curves & DH** | NIST P-256, P-384, P-521; Brainpool P256r1, P320r1, P384r1, P512r1; MODP DH 1024/2048 |
-| **Validation & Auth** | MRZ Check Digits, **Passive Authentication (PA)** (`EF.SOD`), **Active Authentication (AA)** (`EF.DG15`) |
-| **Data Groups Read** | `EF.CardAccess`, `EF.COM`, `DG1`, `DG2`, optional `DG11`, `DG12`, `DG14`, `DG15`, `EF.SOD` |
+| **Validation & Auth** | MRZ Check Digits, **Passive Authentication (PA)** (`EF.SOD`), **Active Authentication (AA)** (`EF.DG15`), **EAC Chip & Terminal Auth (CA + TA)** (runtime `EACCredentials`) |
+| **Data Groups Read** | `EF.CardAccess`, `EF.COM`, `DG1`, `DG2`, optional `DG11`, `DG12`, `DG14`, `DG15`, `EF.SOD` (+ `DG3`/`DG4` when authorized TA succeeds) |
 
 ### Bundled CSCA Master List (Passive Authentication)
 `PassportReaderDemo` bundles the official **Dutch NPKD CSCA Master List** (`PassportReaderDemo/CSCA/NL_MASTERLIST.mls`, signed `09-11-2026`, **428 global CSCA self-signed root certificates**, **427** loaded by Apple's `SecCertificate` trust store), redistributed unaltered under **CC BY 4.0** from `npkd.nl` (see [ATTRIBUTION.md](PassportReaderDemo/CSCA/ATTRIBUTION.md)).
@@ -87,7 +87,7 @@ To refresh `NL_MASTERLIST.mls` or add additional official Master Lists (e.g., fr
 ./scripts/update_csca_masterlist.sh path/to/masterlist.ml
 ```
 
-> **Scope note:** Restricted government **private keys** (CSCA/Document Signer signing keys and EAC Terminal Authentication CVC keys required for fingerprints/iris in `DG3`/`DG4`) are legally restricted to authorized border-control systems and are not included.
+> **Runtime EAC (CA + TA) support for authorized organizations:** If you hold authorized CVC certificates and an Inspection System private key issued by a country's CVCA/DV, pass `EACCredentials` directly to `PassportScannerView(authKey:eacCredentials:...)` or `PassportNFCReader.eacCredentials`. When TA succeeds, `DG3`/`DG4` are read automatically. No restricted government private keys are bundled in this repository.
 
 ---
 
@@ -189,7 +189,7 @@ Two continuous integration workflows are configured under `.github/workflows/`:
 ### 1. Build, Test, and Performance Validation (`ci.yml`)
 Runs on every push or pull request to check:
 * **Code Quality**: Executes `swiftlint` to verify code-correctness and style compliance.
-* **Unit Testing**: Installs `xcodegen`, generates the Xcode framework structure, and executes the suite of **26 Unit Tests** (covering all 7 ICAO curves, RFC 4493 AES-CMAC vectors, PACE-ECDH-GM/DH-GM, 3DES/AES-256 secure messaging, MRZ check digit validation, `EF.CardAccess`/`EF.COM` parsing, ISO 9796-2 Active Authentication, Passive Authentication, and CSCA store checks) on the iOS Simulator target.
+* **Unit Testing**: Installs `xcodegen`, generates the Xcode framework structure, and executes the suite of **28 Unit Tests** (covering all 7 ICAO curves, RFC 4493 AES-CMAC vectors, PACE-ECDH-GM/DH-GM, 3DES/AES-256 secure messaging, MRZ check digit validation, `EF.CardAccess`/`EF.COM`/`EF.DG14` parsing, ISO 9796-2 Active Authentication, Passive Authentication, EAC CVC/CA/TA simulations, and CSCA store checks) on the iOS Simulator target.
 * **Compilation**: Compiles the framework, packages the xcframework bundle, and builds the demo app target.
 * **Regression Check**: Automatically compiles and executes the core benchmarking utility to verify no logic or execution speed regressions were introduced.
 

@@ -151,6 +151,38 @@ final public class CSCACertificateStore {
   public typealias Coordinator = Swift::Void
   public typealias UIViewType = UniversalPassportReader::CameraPreview.UniversalPassportReader::VideoPreviewView
 }
+public enum ChipAuthStatus : Swift::Equatable {
+  case passed
+  case failed(Swift::String)
+  case notSupported
+  case notPerformed
+  public var isPassed: Swift::Bool {
+    get
+  }
+  public var displayText: Swift::String {
+    get
+  }
+  public static func == (a: UniversalPassportReader::ChipAuthStatus, b: UniversalPassportReader::ChipAuthStatus) -> Swift::Bool
+}
+public struct ChipAuthResult : Swift::Equatable, Swift::Error {
+  public let status: UniversalPassportReader::ChipAuthStatus
+  public let protocolName: Swift::String?
+  public let details: Swift::String
+  public init(status: UniversalPassportReader::ChipAuthStatus, protocolName: Swift::String? = nil, details: Swift::String = "")
+  public static let notPerformed: UniversalPassportReader::ChipAuthResult
+  public static let notSupported: UniversalPassportReader::ChipAuthResult
+  public static func == (a: UniversalPassportReader::ChipAuthResult, b: UniversalPassportReader::ChipAuthResult) -> Swift::Bool
+}
+public struct ChipAuthSession {
+  public let channel: UniversalPassportReader::SecureMessagingChannel
+  public let idPICC: [Swift::UInt8]
+  public let result: UniversalPassportReader::ChipAuthResult
+}
+public enum ChipAuthentication {
+  public static func selectBestPair(from dg14: UniversalPassportReader::DG14SecurityInfos) -> (info: UniversalPassportReader::ChipAuthenticationInfo, pubKey: UniversalPassportReader::ChipAuthenticationPublicKeyInfo)?
+  public static func buildECDHChannel(cipher: UniversalPassportReader::SecureMessagingCipher, sharedSecret: [Swift::UInt8], pcdEphemeralPubUncompressed: [Swift::UInt8], curveFieldBytes: Swift::Int) -> (channel: UniversalPassportReader::SecureMessagingChannel, idPICC: [Swift::UInt8])
+  public static func perform(dg14: UniversalPassportReader::DG14SecurityInfos, sendAPDU: @escaping (UniversalPassportReader::APDUCommand, @escaping (UniversalPassportReader::APDUResponse, (any Swift::Error)?) -> Swift::Void) -> Swift::Void, completion: @escaping (Swift::Result<UniversalPassportReader::ChipAuthSession, UniversalPassportReader::ChipAuthResult>) -> Swift::Void)
+}
 public struct DocumentData : Swift::Identifiable {
   public var id: Swift::String {
     get
@@ -173,13 +205,37 @@ public struct DocumentData : Swift::Identifiable {
   public let mrzCheckDigitDetails: [Swift::String : Swift::Bool]
   public let passiveAuthResult: UniversalPassportReader::PassiveAuthResult
   public let activeAuthResult: UniversalPassportReader::ActiveAuthResult
+  public let chipAuthResult: UniversalPassportReader::ChipAuthResult
+  public let terminalAuthResult: UniversalPassportReader::TerminalAuthResult
   public let availableDataGroups: [Swift::Int]
   public let readDataGroups: [Swift::Int]
-  public init(documentType: Swift::String, documentNumber: Swift::String, issuingCountry: Swift::String, expiryDate: Foundation::Date?, lastName: Swift::String, firstName: Swift::String, nationality: Swift::String, dateOfBirth: Foundation::Date?, gender: Swift::String, personalNumber: Swift::String? = nil, faceImage: UIKit::UIImage? = nil, isBACAuthenticated: Swift::Bool = false, isPassiveAuthenticated: Swift::Bool = false, authProtocolUsed: Swift::String = "None", isMRZValid: Swift::Bool = false, mrzCheckDigitDetails: [Swift::String : Swift::Bool] = [:], passiveAuthResult: UniversalPassportReader::PassiveAuthResult? = nil, activeAuthResult: UniversalPassportReader::ActiveAuthResult = .notPerformed, availableDataGroups: [Swift::Int] = [], readDataGroups: [Swift::Int] = [])
+  public init(documentType: Swift::String, documentNumber: Swift::String, issuingCountry: Swift::String, expiryDate: Foundation::Date?, lastName: Swift::String, firstName: Swift::String, nationality: Swift::String, dateOfBirth: Foundation::Date?, gender: Swift::String, personalNumber: Swift::String? = nil, faceImage: UIKit::UIImage? = nil, isBACAuthenticated: Swift::Bool = false, isPassiveAuthenticated: Swift::Bool = false, authProtocolUsed: Swift::String = "None", isMRZValid: Swift::Bool = false, mrzCheckDigitDetails: [Swift::String : Swift::Bool] = [:], passiveAuthResult: UniversalPassportReader::PassiveAuthResult? = nil, activeAuthResult: UniversalPassportReader::ActiveAuthResult = .notPerformed, chipAuthResult: UniversalPassportReader::ChipAuthResult = .notPerformed, terminalAuthResult: UniversalPassportReader::TerminalAuthResult = .notPerformed, availableDataGroups: [Swift::Int] = [], readDataGroups: [Swift::Int] = [])
   public var age: Swift::Int? {
     get
   }
   public typealias ID = Swift::String
+}
+public struct CVCCertificate : Swift::Equatable {
+  public let rawDER: [Swift::UInt8]
+  public let bodyTLV: [Swift::UInt8]
+  public let signatureTLV: [Swift::UInt8]
+  public let authorityReference: [Swift::UInt8]
+  public let holderReference: [Swift::UInt8]
+  public let publicKeyOID: Swift::String?
+  public let chat: [Swift::UInt8]?
+  public static func parse(der: [Swift::UInt8]) -> UniversalPassportReader::CVCCertificate?
+  public static func == (a: UniversalPassportReader::CVCCertificate, b: UniversalPassportReader::CVCCertificate) -> Swift::Bool
+}
+public struct EACCredentials {
+  public let certificateChain: [UniversalPassportReader::CVCCertificate]
+  public let terminalPrivateKey: Security::SecKey
+  public let chatOverride: [Swift::UInt8]?
+  public let signatureAlgorithm: Security::SecKeyAlgorithm?
+  public init(certificateChain: [UniversalPassportReader::CVCCertificate], terminalPrivateKey: Security::SecKey, chatOverride: [Swift::UInt8]? = nil, signatureAlgorithm: Security::SecKeyAlgorithm? = nil)
+  public static func load(certificateURLs: [Foundation::URL], privateKeyURL: Foundation::URL, keyType: CoreFoundation::CFString = kSecAttrKeyTypeECSECPrimeRandom, keySizeInBits: Swift::Int = 256, chatOverride: [Swift::UInt8]? = nil, signatureAlgorithm: Security::SecKeyAlgorithm? = nil) -> UniversalPassportReader::EACCredentials?
+  public var terminalCertificate: UniversalPassportReader::CVCCertificate? {
+    get
+  }
 }
 public struct ParsedMRZ {
   public let documentType: Swift::String
@@ -367,6 +423,7 @@ public enum PassportAuthKey : Swift::Hashable {
 }
 @objc @_inheritsConvenienceInitializers public class PassportNFCReader : ObjectiveC::NSObject, CoreNFC::NFCTagReaderSessionDelegate {
   public var trustStore: UniversalPassportReader::CSCACertificateStore
+  public var eacCredentials: UniversalPassportReader::EACCredentials?
   public var onProgress: ((Swift::String, Swift::Double) -> Swift::Void)?
   public var onCompletion: ((UniversalPassportReader::DocumentData) -> Swift::Void)?
   public var onError: ((UniversalPassportReader::PassportReaderError) -> Swift::Void)?
@@ -381,7 +438,7 @@ public enum PassportAuthKey : Swift::Hashable {
 @_Concurrency::MainActor @preconcurrency public struct PassportScannerView : SwiftUICore::View {
   @_Concurrency::MainActor @preconcurrency public var onScanCompleted: (UniversalPassportReader::DocumentData) -> Swift::Void
   @_Concurrency::MainActor @preconcurrency public var onDismiss: () -> Swift::Void
-  @_Concurrency::MainActor @preconcurrency public init(authKey: UniversalPassportReader::PassportAuthKey? = nil, onScanCompleted: @escaping (UniversalPassportReader::DocumentData) -> Swift::Void, onDismiss: @escaping () -> Swift::Void)
+  @_Concurrency::MainActor @preconcurrency public init(authKey: UniversalPassportReader::PassportAuthKey? = nil, eacCredentials: UniversalPassportReader::EACCredentials? = nil, onScanCompleted: @escaping (UniversalPassportReader::DocumentData) -> Swift::Void, onDismiss: @escaping () -> Swift::Void)
   @_Concurrency::MainActor @preconcurrency public var body: some SwiftUICore::View {
     get
   }
@@ -485,6 +542,32 @@ public struct PACEInfo : Swift::Equatable {
   public static func fromOID(_ oid: Swift::String, version: Swift::Int, parameterId: Swift::Int?) -> UniversalPassportReader::PACEInfo?
   public static func == (a: UniversalPassportReader::PACEInfo, b: UniversalPassportReader::PACEInfo) -> Swift::Bool
 }
+public struct ChipAuthenticationInfo : Swift::Equatable {
+  public let oid: Swift::String
+  public let version: Swift::Int
+  public let keyId: Swift::Int?
+  public let agreement: UniversalPassportReader::PACEKeyAgreement
+  public let cipher: UniversalPassportReader::SecureMessagingCipher
+  public static func fromOID(_ oid: Swift::String, version: Swift::Int, keyId: Swift::Int?) -> UniversalPassportReader::ChipAuthenticationInfo?
+  public static func == (a: UniversalPassportReader::ChipAuthenticationInfo, b: UniversalPassportReader::ChipAuthenticationInfo) -> Swift::Bool
+}
+public struct ChipAuthenticationPublicKeyInfo {
+  public let oid: Swift::String
+  public let agreement: UniversalPassportReader::PACEKeyAgreement
+  public let curveId: Swift::Int?
+  public let publicKeyBytes: [Swift::UInt8]
+  public let keyId: Swift::Int?
+}
+public struct TerminalAuthenticationInfo : Swift::Equatable {
+  public let oid: Swift::String
+  public let version: Swift::Int
+  public static func == (a: UniversalPassportReader::TerminalAuthenticationInfo, b: UniversalPassportReader::TerminalAuthenticationInfo) -> Swift::Bool
+}
+public struct DG14SecurityInfos {
+  public let chipAuthInfos: [UniversalPassportReader::ChipAuthenticationInfo]
+  public let chipAuthPublicKeys: [UniversalPassportReader::ChipAuthenticationPublicKeyInfo]
+  public let terminalAuthInfos: [UniversalPassportReader::TerminalAuthenticationInfo]
+}
 public struct EFCOMInfo {
   public let ldsVersion: Swift::String?
   public let unicodeVersion: Swift::String?
@@ -493,6 +576,7 @@ public struct EFCOMInfo {
 }
 public enum SecurityInfosParser {
   public static func parsePACEInfos(from cardAccessBytes: [Swift::UInt8]) -> [UniversalPassportReader::PACEInfo]
+  public static func parseDG14(_ dg14Bytes: [Swift::UInt8]) -> UniversalPassportReader::DG14SecurityInfos
   public static func selectBestPACEInfo(from infos: [UniversalPassportReader::PACEInfo]) -> UniversalPassportReader::PACEInfo?
   public static func parseEFCOM(from comBytes: [Swift::UInt8]) -> UniversalPassportReader::EFCOMInfo?
 }
@@ -505,6 +589,32 @@ public enum SecurityInfosParser {
 extension SwiftUICore::View {
   @_Concurrency::MainActor @preconcurrency public func shimmer() -> some SwiftUICore::View
   
+}
+public enum TerminalAuthStatus : Swift::Equatable {
+  case passed
+  case failed(Swift::String)
+  case noCredentials
+  case notSupported
+  case notPerformed
+  public var isPassed: Swift::Bool {
+    get
+  }
+  public var displayText: Swift::String {
+    get
+  }
+  public static func == (a: UniversalPassportReader::TerminalAuthStatus, b: UniversalPassportReader::TerminalAuthStatus) -> Swift::Bool
+}
+public struct TerminalAuthResult : Swift::Equatable, Swift::Error {
+  public let status: UniversalPassportReader::TerminalAuthStatus
+  public let details: Swift::String
+  public init(status: UniversalPassportReader::TerminalAuthStatus, details: Swift::String = "")
+  public static let notPerformed: UniversalPassportReader::TerminalAuthResult
+  public static let noCredentials: UniversalPassportReader::TerminalAuthResult
+  public static let notSupported: UniversalPassportReader::TerminalAuthResult
+  public static func == (a: UniversalPassportReader::TerminalAuthResult, b: UniversalPassportReader::TerminalAuthResult) -> Swift::Bool
+}
+public enum TerminalAuthentication {
+  public static func perform(credentials: UniversalPassportReader::EACCredentials, dg14: UniversalPassportReader::DG14SecurityInfos, idPICC: [Swift::UInt8], sendAPDU: @escaping (UniversalPassportReader::APDUCommand, @escaping (UniversalPassportReader::APDUResponse, (any Swift::Error)?) -> Swift::Void) -> Swift::Void, completion: @escaping (UniversalPassportReader::TerminalAuthResult) -> Swift::Void)
 }
 extension UniversalPassportReader::CameraPreview : Swift::Sendable {}
 extension UniversalPassportReader::PACEPasswordType : Swift::Equatable {}

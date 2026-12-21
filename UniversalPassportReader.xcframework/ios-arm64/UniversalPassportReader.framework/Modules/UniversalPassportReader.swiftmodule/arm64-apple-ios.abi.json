@@ -3963,6 +3963,1170 @@
       },
       {
         "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "UniversalPassportReader"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "ChipAuthStatus",
+        "printedName": "ChipAuthStatus",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "passed",
+            "printedName": "passed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(UniversalPassportReader.ChipAuthStatus.Type) -> UniversalPassportReader.ChipAuthStatus",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ChipAuthStatus",
+                    "printedName": "UniversalPassportReader.ChipAuthStatus",
+                    "usr": "s:23UniversalPassportReader14ChipAuthStatusO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "UniversalPassportReader.ChipAuthStatus.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ChipAuthStatus",
+                        "printedName": "UniversalPassportReader.ChipAuthStatus",
+                        "usr": "s:23UniversalPassportReader14ChipAuthStatusO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:23UniversalPassportReader14ChipAuthStatusO6passedyA2CmF",
+            "mangledName": "$s23UniversalPassportReader14ChipAuthStatusO6passedyA2CmF",
+            "moduleName": "UniversalPassportReader"
+          },
+          {
+            "kind": "Var",
+            "name": "failed",
+            "printedName": "failed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(UniversalPassportReader.ChipAuthStatus.Type) -> (Swift.String) -> UniversalPassportReader.ChipAuthStatus",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> UniversalPassportReader.ChipAuthStatus",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ChipAuthStatus",
+                        "printedName": "UniversalPassportReader.ChipAuthStatus",
+                        "usr": "s:23UniversalPassportReader14ChipAuthStatusO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "UniversalPassportReader.ChipAuthStatus.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ChipAuthStatus",
+                        "printedName": "UniversalPassportReader.ChipAuthStatus",
+                        "usr": "s:23UniversalPassportReader14ChipAuthStatusO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:23UniversalPassportReader14ChipAuthStatusO6failedyACSScACmF",
+            "mangledName": "$s23UniversalPassportReader14ChipAuthStatusO6failedyACSScACmF",
+            "moduleName": "UniversalPassportReader"
+          },
+          {
+            "kind": "Var",
+            "name": "notSupported",
+            "printedName": "notSupported",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(UniversalPassportReader.ChipAuthStatus.Type) -> UniversalPassportReader.ChipAuthStatus",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ChipAuthStatus",
+                    "printedName": "UniversalPassportReader.ChipAuthStatus",
+                    "usr": "s:23UniversalPassportReader14ChipAuthStatusO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "UniversalPassportReader.ChipAuthStatus.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ChipAuthStatus",
+                        "printedName": "UniversalPassportReader.ChipAuthStatus",
+                        "usr": "s:23UniversalPassportReader14ChipAuthStatusO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:23UniversalPassportReader14ChipAuthStatusO12notSupportedyA2CmF",
+            "mangledName": "$s23UniversalPassportReader14ChipAuthStatusO12notSupportedyA2CmF",
+            "moduleName": "UniversalPassportReader"
+          },
+          {
+            "kind": "Var",
+            "name": "notPerformed",
+            "printedName": "notPerformed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(UniversalPassportReader.ChipAuthStatus.Type) -> UniversalPassportReader.ChipAuthStatus",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ChipAuthStatus",
+                    "printedName": "UniversalPassportReader.ChipAuthStatus",
+                    "usr": "s:23UniversalPassportReader14ChipAuthStatusO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "UniversalPassportReader.ChipAuthStatus.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ChipAuthStatus",
+                        "printedName": "UniversalPassportReader.ChipAuthStatus",
+                        "usr": "s:23UniversalPassportReader14ChipAuthStatusO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:23UniversalPassportReader14ChipAuthStatusO12notPerformedyA2CmF",
+            "mangledName": "$s23UniversalPassportReader14ChipAuthStatusO12notPerformedyA2CmF",
+            "moduleName": "UniversalPassportReader"
+          },
+          {
+            "kind": "Var",
+            "name": "isPassed",
+            "printedName": "isPassed",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14ChipAuthStatusO8isPassedSbvp",
+            "mangledName": "$s23UniversalPassportReader14ChipAuthStatusO8isPassedSbvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14ChipAuthStatusO8isPassedSbvg",
+                "mangledName": "$s23UniversalPassportReader14ChipAuthStatusO8isPassedSbvg",
+                "moduleName": "UniversalPassportReader",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "displayText",
+            "printedName": "displayText",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14ChipAuthStatusO11displayTextSSvp",
+            "mangledName": "$s23UniversalPassportReader14ChipAuthStatusO11displayTextSSvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14ChipAuthStatusO11displayTextSSvg",
+                "mangledName": "$s23UniversalPassportReader14ChipAuthStatusO11displayTextSSvg",
+                "moduleName": "UniversalPassportReader",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ChipAuthStatus",
+                "printedName": "UniversalPassportReader.ChipAuthStatus",
+                "usr": "s:23UniversalPassportReader14ChipAuthStatusO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ChipAuthStatus",
+                "printedName": "UniversalPassportReader.ChipAuthStatus",
+                "usr": "s:23UniversalPassportReader14ChipAuthStatusO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23UniversalPassportReader14ChipAuthStatusO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s23UniversalPassportReader14ChipAuthStatusO2eeoiySbAC_ACtFZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:23UniversalPassportReader14ChipAuthStatusO",
+        "mangledName": "$s23UniversalPassportReader14ChipAuthStatusO",
+        "moduleName": "UniversalPassportReader",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "ChipAuthResult",
+        "printedName": "ChipAuthResult",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "status",
+            "printedName": "status",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ChipAuthStatus",
+                "printedName": "UniversalPassportReader.ChipAuthStatus",
+                "usr": "s:23UniversalPassportReader14ChipAuthStatusO"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14ChipAuthResultV6statusAA0dE6StatusOvp",
+            "mangledName": "$s23UniversalPassportReader14ChipAuthResultV6statusAA0dE6StatusOvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ChipAuthStatus",
+                    "printedName": "UniversalPassportReader.ChipAuthStatus",
+                    "usr": "s:23UniversalPassportReader14ChipAuthStatusO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14ChipAuthResultV6statusAA0dE6StatusOvg",
+                "mangledName": "$s23UniversalPassportReader14ChipAuthResultV6statusAA0dE6StatusOvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "protocolName",
+            "printedName": "protocolName",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14ChipAuthResultV12protocolNameSSSgvp",
+            "mangledName": "$s23UniversalPassportReader14ChipAuthResultV12protocolNameSSSgvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14ChipAuthResultV12protocolNameSSSgvg",
+                "mangledName": "$s23UniversalPassportReader14ChipAuthResultV12protocolNameSSSgvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "details",
+            "printedName": "details",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14ChipAuthResultV7detailsSSvp",
+            "mangledName": "$s23UniversalPassportReader14ChipAuthResultV7detailsSSvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14ChipAuthResultV7detailsSSvg",
+                "mangledName": "$s23UniversalPassportReader14ChipAuthResultV7detailsSSvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(status:protocolName:details:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ChipAuthResult",
+                "printedName": "UniversalPassportReader.ChipAuthResult",
+                "usr": "s:23UniversalPassportReader14ChipAuthResultV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ChipAuthStatus",
+                "printedName": "UniversalPassportReader.ChipAuthStatus",
+                "usr": "s:23UniversalPassportReader14ChipAuthStatusO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "hasDefaultArg": true,
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:23UniversalPassportReader14ChipAuthResultV6status12protocolName7detailsAcA0dE6StatusO_SSSgSStcfc",
+            "mangledName": "$s23UniversalPassportReader14ChipAuthResultV6status12protocolName7detailsAcA0dE6StatusO_SSSgSStcfc",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "notPerformed",
+            "printedName": "notPerformed",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ChipAuthResult",
+                "printedName": "UniversalPassportReader.ChipAuthResult",
+                "usr": "s:23UniversalPassportReader14ChipAuthResultV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14ChipAuthResultV12notPerformedACvpZ",
+            "mangledName": "$s23UniversalPassportReader14ChipAuthResultV12notPerformedACvpZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ChipAuthResult",
+                    "printedName": "UniversalPassportReader.ChipAuthResult",
+                    "usr": "s:23UniversalPassportReader14ChipAuthResultV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14ChipAuthResultV12notPerformedACvgZ",
+                "mangledName": "$s23UniversalPassportReader14ChipAuthResultV12notPerformedACvgZ",
+                "moduleName": "UniversalPassportReader",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "notSupported",
+            "printedName": "notSupported",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ChipAuthResult",
+                "printedName": "UniversalPassportReader.ChipAuthResult",
+                "usr": "s:23UniversalPassportReader14ChipAuthResultV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14ChipAuthResultV12notSupportedACvpZ",
+            "mangledName": "$s23UniversalPassportReader14ChipAuthResultV12notSupportedACvpZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ChipAuthResult",
+                    "printedName": "UniversalPassportReader.ChipAuthResult",
+                    "usr": "s:23UniversalPassportReader14ChipAuthResultV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14ChipAuthResultV12notSupportedACvgZ",
+                "mangledName": "$s23UniversalPassportReader14ChipAuthResultV12notSupportedACvgZ",
+                "moduleName": "UniversalPassportReader",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ChipAuthResult",
+                "printedName": "UniversalPassportReader.ChipAuthResult",
+                "usr": "s:23UniversalPassportReader14ChipAuthResultV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ChipAuthResult",
+                "printedName": "UniversalPassportReader.ChipAuthResult",
+                "usr": "s:23UniversalPassportReader14ChipAuthResultV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23UniversalPassportReader14ChipAuthResultV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s23UniversalPassportReader14ChipAuthResultV2eeoiySbAC_ACtFZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:23UniversalPassportReader14ChipAuthResultV",
+        "mangledName": "$s23UniversalPassportReader14ChipAuthResultV",
+        "moduleName": "UniversalPassportReader",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Error",
+            "printedName": "Error",
+            "usr": "s:s5ErrorP",
+            "mangledName": "$ss5ErrorP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "ChipAuthSession",
+        "printedName": "ChipAuthSession",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "channel",
+            "printedName": "channel",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SecureMessagingChannel",
+                "printedName": "UniversalPassportReader.SecureMessagingChannel",
+                "usr": "s:23UniversalPassportReader22SecureMessagingChannelC"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader15ChipAuthSessionV7channelAA22SecureMessagingChannelCvp",
+            "mangledName": "$s23UniversalPassportReader15ChipAuthSessionV7channelAA22SecureMessagingChannelCvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SecureMessagingChannel",
+                    "printedName": "UniversalPassportReader.SecureMessagingChannel",
+                    "usr": "s:23UniversalPassportReader22SecureMessagingChannelC"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader15ChipAuthSessionV7channelAA22SecureMessagingChannelCvg",
+                "mangledName": "$s23UniversalPassportReader15ChipAuthSessionV7channelAA22SecureMessagingChannelCvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "idPICC",
+            "printedName": "idPICC",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.UInt8]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt8",
+                    "printedName": "Swift.UInt8",
+                    "usr": "s:s5UInt8V"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader15ChipAuthSessionV6idPICCSays5UInt8VGvp",
+            "mangledName": "$s23UniversalPassportReader15ChipAuthSessionV6idPICCSays5UInt8VGvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Swift.UInt8]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt8",
+                        "printedName": "Swift.UInt8",
+                        "usr": "s:s5UInt8V"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader15ChipAuthSessionV6idPICCSays5UInt8VGvg",
+                "mangledName": "$s23UniversalPassportReader15ChipAuthSessionV6idPICCSays5UInt8VGvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "result",
+            "printedName": "result",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ChipAuthResult",
+                "printedName": "UniversalPassportReader.ChipAuthResult",
+                "usr": "s:23UniversalPassportReader14ChipAuthResultV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader15ChipAuthSessionV6resultAA0dE6ResultVvp",
+            "mangledName": "$s23UniversalPassportReader15ChipAuthSessionV6resultAA0dE6ResultVvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ChipAuthResult",
+                    "printedName": "UniversalPassportReader.ChipAuthResult",
+                    "usr": "s:23UniversalPassportReader14ChipAuthResultV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader15ChipAuthSessionV6resultAA0dE6ResultVvg",
+                "mangledName": "$s23UniversalPassportReader15ChipAuthSessionV6resultAA0dE6ResultVvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:23UniversalPassportReader15ChipAuthSessionV",
+        "mangledName": "$s23UniversalPassportReader15ChipAuthSessionV",
+        "moduleName": "UniversalPassportReader",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "ChipAuthentication",
+        "printedName": "ChipAuthentication",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "selectBestPair",
+            "printedName": "selectBestPair(from:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "(info: UniversalPassportReader.ChipAuthenticationInfo, pubKey: UniversalPassportReader.ChipAuthenticationPublicKeyInfo)?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(info: UniversalPassportReader.ChipAuthenticationInfo, pubKey: UniversalPassportReader.ChipAuthenticationPublicKeyInfo)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ChipAuthenticationInfo",
+                        "printedName": "UniversalPassportReader.ChipAuthenticationInfo",
+                        "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ChipAuthenticationPublicKeyInfo",
+                        "printedName": "UniversalPassportReader.ChipAuthenticationPublicKeyInfo",
+                        "usr": "s:23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DG14SecurityInfos",
+                "printedName": "UniversalPassportReader.DG14SecurityInfos",
+                "usr": "s:23UniversalPassportReader17DG14SecurityInfosV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23UniversalPassportReader18ChipAuthenticationO14selectBestPair4fromAA0dE4InfoV4info_AA0de9PublicKeyJ0V03pubM0tSgAA17DG14SecurityInfosV_tFZ",
+            "mangledName": "$s23UniversalPassportReader18ChipAuthenticationO14selectBestPair4fromAA0dE4InfoV4info_AA0de9PublicKeyJ0V03pubM0tSgAA17DG14SecurityInfosV_tFZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "buildECDHChannel",
+            "printedName": "buildECDHChannel(cipher:sharedSecret:pcdEphemeralPubUncompressed:curveFieldBytes:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Tuple",
+                "printedName": "(channel: UniversalPassportReader.SecureMessagingChannel, idPICC: [Swift.UInt8])",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SecureMessagingChannel",
+                    "printedName": "UniversalPassportReader.SecureMessagingChannel",
+                    "usr": "s:23UniversalPassportReader22SecureMessagingChannelC"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Swift.UInt8]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt8",
+                        "printedName": "Swift.UInt8",
+                        "usr": "s:s5UInt8V"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SecureMessagingCipher",
+                "printedName": "UniversalPassportReader.SecureMessagingCipher",
+                "usr": "s:23UniversalPassportReader21SecureMessagingCipherO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.UInt8]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt8",
+                    "printedName": "Swift.UInt8",
+                    "usr": "s:s5UInt8V"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.UInt8]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt8",
+                    "printedName": "Swift.UInt8",
+                    "usr": "s:s5UInt8V"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23UniversalPassportReader18ChipAuthenticationO16buildECDHChannel6cipher12sharedSecret27pcdEphemeralPubUncompressed15curveFieldBytesAA22SecureMessagingChannelC7channel_Says5UInt8VG6idPICCtAA0rS6CipherO_A2NSitFZ",
+            "mangledName": "$s23UniversalPassportReader18ChipAuthenticationO16buildECDHChannel6cipher12sharedSecret27pcdEphemeralPubUncompressed15curveFieldBytesAA22SecureMessagingChannelC7channel_Says5UInt8VG6idPICCtAA0rS6CipherO_A2NSitFZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "perform",
+            "printedName": "perform(dg14:sendAPDU:completion:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DG14SecurityInfos",
+                "printedName": "UniversalPassportReader.DG14SecurityInfos",
+                "usr": "s:23UniversalPassportReader17DG14SecurityInfosV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(UniversalPassportReader.APDUCommand, @escaping (UniversalPassportReader.APDUResponse, (any Swift.Error)?) -> ()) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(UniversalPassportReader.APDUCommand, (UniversalPassportReader.APDUResponse, (any Swift.Error)?) -> ())",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "APDUCommand",
+                        "printedName": "UniversalPassportReader.APDUCommand",
+                        "usr": "s:23UniversalPassportReader11APDUCommandV"
+                      },
+                      {
+                        "kind": "TypeFunc",
+                        "name": "Function",
+                        "printedName": "(UniversalPassportReader.APDUResponse, (any Swift.Error)?) -> ()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Tuple",
+                            "printedName": "(UniversalPassportReader.APDUResponse, (any Swift.Error)?)",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "APDUResponse",
+                                "printedName": "UniversalPassportReader.APDUResponse",
+                                "usr": "s:23UniversalPassportReader12APDUResponseV"
+                              },
+                              {
+                                "kind": "TypeNominal",
+                                "name": "Optional",
+                                "printedName": "(any Swift.Error)?",
+                                "children": [
+                                  {
+                                    "kind": "TypeNominal",
+                                    "name": "Error",
+                                    "printedName": "any Swift.Error",
+                                    "usr": "s:s5ErrorP"
+                                  }
+                                ],
+                                "usr": "s:Sq"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Swift.Result<UniversalPassportReader.ChipAuthSession, UniversalPassportReader.ChipAuthResult>) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Result",
+                    "printedName": "Swift.Result<UniversalPassportReader.ChipAuthSession, UniversalPassportReader.ChipAuthResult>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ChipAuthSession",
+                        "printedName": "UniversalPassportReader.ChipAuthSession",
+                        "usr": "s:23UniversalPassportReader15ChipAuthSessionV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ChipAuthResult",
+                        "printedName": "UniversalPassportReader.ChipAuthResult",
+                        "usr": "s:23UniversalPassportReader14ChipAuthResultV"
+                      }
+                    ],
+                    "usr": "s:s6ResultO"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23UniversalPassportReader18ChipAuthenticationO7perform4dg148sendAPDU10completionyAA17DG14SecurityInfosV_yAA11APDUCommandV_yAA12APDUResponseV_s5Error_pSgtctcys6ResultOyAA0D11AuthSessionVAA0drQ0VGctFZ",
+            "mangledName": "$s23UniversalPassportReader18ChipAuthenticationO7perform4dg148sendAPDU10completionyAA17DG14SecurityInfosV_yAA11APDUCommandV_yAA12APDUResponseV_s5Error_pSgtctcys6ResultOyAA0D11AuthSessionVAA0drQ0VGctFZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:23UniversalPassportReader18ChipAuthenticationO",
+        "mangledName": "$s23UniversalPassportReader18ChipAuthenticationO",
+        "moduleName": "UniversalPassportReader",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
         "name": "UIKit",
         "printedName": "UIKit",
         "declKind": "Import",
@@ -4901,6 +6065,94 @@
           },
           {
             "kind": "Var",
+            "name": "chipAuthResult",
+            "printedName": "chipAuthResult",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ChipAuthResult",
+                "printedName": "UniversalPassportReader.ChipAuthResult",
+                "usr": "s:23UniversalPassportReader14ChipAuthResultV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader12DocumentDataV14chipAuthResultAA04ChipgH0Vvp",
+            "mangledName": "$s23UniversalPassportReader12DocumentDataV14chipAuthResultAA04ChipgH0Vvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ChipAuthResult",
+                    "printedName": "UniversalPassportReader.ChipAuthResult",
+                    "usr": "s:23UniversalPassportReader14ChipAuthResultV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader12DocumentDataV14chipAuthResultAA04ChipgH0Vvg",
+                "mangledName": "$s23UniversalPassportReader12DocumentDataV14chipAuthResultAA04ChipgH0Vvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "terminalAuthResult",
+            "printedName": "terminalAuthResult",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "TerminalAuthResult",
+                "printedName": "UniversalPassportReader.TerminalAuthResult",
+                "usr": "s:23UniversalPassportReader18TerminalAuthResultV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader12DocumentDataV18terminalAuthResultAA08TerminalgH0Vvp",
+            "mangledName": "$s23UniversalPassportReader12DocumentDataV18terminalAuthResultAA08TerminalgH0Vvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TerminalAuthResult",
+                    "printedName": "UniversalPassportReader.TerminalAuthResult",
+                    "usr": "s:23UniversalPassportReader18TerminalAuthResultV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader12DocumentDataV18terminalAuthResultAA08TerminalgH0Vvg",
+                "mangledName": "$s23UniversalPassportReader12DocumentDataV18terminalAuthResultAA08TerminalgH0Vvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
             "name": "availableDataGroups",
             "printedName": "availableDataGroups",
             "children": [
@@ -5022,7 +6274,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(documentType:documentNumber:issuingCountry:expiryDate:lastName:firstName:nationality:dateOfBirth:gender:personalNumber:faceImage:isBACAuthenticated:isPassiveAuthenticated:authProtocolUsed:isMRZValid:mrzCheckDigitDetails:passiveAuthResult:activeAuthResult:availableDataGroups:readDataGroups:)",
+            "printedName": "init(documentType:documentNumber:issuingCountry:expiryDate:lastName:firstName:nationality:dateOfBirth:gender:personalNumber:faceImage:isBACAuthenticated:isPassiveAuthenticated:authProtocolUsed:isMRZValid:mrzCheckDigitDetails:passiveAuthResult:activeAuthResult:chipAuthResult:terminalAuthResult:availableDataGroups:readDataGroups:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -5203,6 +6455,20 @@
               },
               {
                 "kind": "TypeNominal",
+                "name": "ChipAuthResult",
+                "printedName": "UniversalPassportReader.ChipAuthResult",
+                "hasDefaultArg": true,
+                "usr": "s:23UniversalPassportReader14ChipAuthResultV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TerminalAuthResult",
+                "printedName": "UniversalPassportReader.TerminalAuthResult",
+                "hasDefaultArg": true,
+                "usr": "s:23UniversalPassportReader18TerminalAuthResultV"
+              },
+              {
+                "kind": "TypeNominal",
                 "name": "Array",
                 "printedName": "[Swift.Int]",
                 "children": [
@@ -5233,8 +6499,8 @@
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:23UniversalPassportReader12DocumentDataV12documentType0F6Number14issuingCountry10expiryDate8lastName05firstN011nationality11dateOfBirth6gender08personalH09faceImage18isBACAuthenticated0X20PassiveAuthenticated16authProtocolUsed0X8MRZValid20mrzCheckDigitDetails17passiveAuthResult16activeAuthResult09availableE6Groups04readE6GroupsACSS_S2S10Foundation0L0VSgS3SA_S2SSgSo7UIImageCSgS2bSSSbSDySSSbGAA0Z10AuthResultVSgAA16ActiveAuthResultVSaySiGA10_tcfc",
-            "mangledName": "$s23UniversalPassportReader12DocumentDataV12documentType0F6Number14issuingCountry10expiryDate8lastName05firstN011nationality11dateOfBirth6gender08personalH09faceImage18isBACAuthenticated0X20PassiveAuthenticated16authProtocolUsed0X8MRZValid20mrzCheckDigitDetails17passiveAuthResult16activeAuthResult09availableE6Groups04readE6GroupsACSS_S2S10Foundation0L0VSgS3SA_S2SSgSo7UIImageCSgS2bSSSbSDySSSbGAA0Z10AuthResultVSgAA16ActiveAuthResultVSaySiGA10_tcfc",
+            "usr": "s:23UniversalPassportReader12DocumentDataV12documentType0F6Number14issuingCountry10expiryDate8lastName05firstN011nationality11dateOfBirth6gender08personalH09faceImage18isBACAuthenticated0X20PassiveAuthenticated16authProtocolUsed0X8MRZValid20mrzCheckDigitDetails17passiveAuthResult16activeAuthResult14chipAuthResult18terminalAuthResult09availableE6Groups04readE6GroupsACSS_S2S10Foundation0L0VSgS3SA1_S2SSgSo7UIImageCSgS2bSSSbSDySSSbGAA0Z10AuthResultVSgAA16ActiveAuthResultVAA14ChipAuthResultVAA18TerminalAuthResultVSaySiGA16_tcfc",
+            "mangledName": "$s23UniversalPassportReader12DocumentDataV12documentType0F6Number14issuingCountry10expiryDate8lastName05firstN011nationality11dateOfBirth6gender08personalH09faceImage18isBACAuthenticated0X20PassiveAuthenticated16authProtocolUsed0X8MRZValid20mrzCheckDigitDetails17passiveAuthResult16activeAuthResult14chipAuthResult18terminalAuthResult09availableE6Groups04readE6GroupsACSS_S2S10Foundation0L0VSgS3SA1_S2SSgSo7UIImageCSgS2bSSSbSDySSSbGAA0Z10AuthResultVSgAA16ActiveAuthResultVAA14ChipAuthResultVAA18TerminalAuthResultVSaySiGA16_tcfc",
             "moduleName": "UniversalPassportReader",
             "declAttributes": [
               "AccessControl"
@@ -5341,6 +6607,1089 @@
             ],
             "usr": "s:s12IdentifiableP",
             "mangledName": "$ss12IdentifiableP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "UniversalPassportReader"
+      },
+      {
+        "kind": "Import",
+        "name": "Security",
+        "printedName": "Security",
+        "declKind": "Import",
+        "moduleName": "UniversalPassportReader"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "CVCCertificate",
+        "printedName": "CVCCertificate",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "rawDER",
+            "printedName": "rawDER",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.UInt8]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt8",
+                    "printedName": "Swift.UInt8",
+                    "usr": "s:s5UInt8V"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14CVCCertificateV6rawDERSays5UInt8VGvp",
+            "mangledName": "$s23UniversalPassportReader14CVCCertificateV6rawDERSays5UInt8VGvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Swift.UInt8]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt8",
+                        "printedName": "Swift.UInt8",
+                        "usr": "s:s5UInt8V"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14CVCCertificateV6rawDERSays5UInt8VGvg",
+                "mangledName": "$s23UniversalPassportReader14CVCCertificateV6rawDERSays5UInt8VGvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "bodyTLV",
+            "printedName": "bodyTLV",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.UInt8]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt8",
+                    "printedName": "Swift.UInt8",
+                    "usr": "s:s5UInt8V"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14CVCCertificateV7bodyTLVSays5UInt8VGvp",
+            "mangledName": "$s23UniversalPassportReader14CVCCertificateV7bodyTLVSays5UInt8VGvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Swift.UInt8]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt8",
+                        "printedName": "Swift.UInt8",
+                        "usr": "s:s5UInt8V"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14CVCCertificateV7bodyTLVSays5UInt8VGvg",
+                "mangledName": "$s23UniversalPassportReader14CVCCertificateV7bodyTLVSays5UInt8VGvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "signatureTLV",
+            "printedName": "signatureTLV",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.UInt8]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt8",
+                    "printedName": "Swift.UInt8",
+                    "usr": "s:s5UInt8V"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14CVCCertificateV12signatureTLVSays5UInt8VGvp",
+            "mangledName": "$s23UniversalPassportReader14CVCCertificateV12signatureTLVSays5UInt8VGvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Swift.UInt8]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt8",
+                        "printedName": "Swift.UInt8",
+                        "usr": "s:s5UInt8V"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14CVCCertificateV12signatureTLVSays5UInt8VGvg",
+                "mangledName": "$s23UniversalPassportReader14CVCCertificateV12signatureTLVSays5UInt8VGvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "authorityReference",
+            "printedName": "authorityReference",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.UInt8]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt8",
+                    "printedName": "Swift.UInt8",
+                    "usr": "s:s5UInt8V"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14CVCCertificateV18authorityReferenceSays5UInt8VGvp",
+            "mangledName": "$s23UniversalPassportReader14CVCCertificateV18authorityReferenceSays5UInt8VGvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Swift.UInt8]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt8",
+                        "printedName": "Swift.UInt8",
+                        "usr": "s:s5UInt8V"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14CVCCertificateV18authorityReferenceSays5UInt8VGvg",
+                "mangledName": "$s23UniversalPassportReader14CVCCertificateV18authorityReferenceSays5UInt8VGvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "holderReference",
+            "printedName": "holderReference",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.UInt8]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt8",
+                    "printedName": "Swift.UInt8",
+                    "usr": "s:s5UInt8V"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14CVCCertificateV15holderReferenceSays5UInt8VGvp",
+            "mangledName": "$s23UniversalPassportReader14CVCCertificateV15holderReferenceSays5UInt8VGvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Swift.UInt8]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt8",
+                        "printedName": "Swift.UInt8",
+                        "usr": "s:s5UInt8V"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14CVCCertificateV15holderReferenceSays5UInt8VGvg",
+                "mangledName": "$s23UniversalPassportReader14CVCCertificateV15holderReferenceSays5UInt8VGvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "publicKeyOID",
+            "printedName": "publicKeyOID",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14CVCCertificateV12publicKeyOIDSSSgvp",
+            "mangledName": "$s23UniversalPassportReader14CVCCertificateV12publicKeyOIDSSSgvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14CVCCertificateV12publicKeyOIDSSSgvg",
+                "mangledName": "$s23UniversalPassportReader14CVCCertificateV12publicKeyOIDSSSgvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "chat",
+            "printedName": "chat",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[Swift.UInt8]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Swift.UInt8]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt8",
+                        "printedName": "Swift.UInt8",
+                        "usr": "s:s5UInt8V"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14CVCCertificateV4chatSays5UInt8VGSgvp",
+            "mangledName": "$s23UniversalPassportReader14CVCCertificateV4chatSays5UInt8VGSgvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "[Swift.UInt8]?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Array",
+                        "printedName": "[Swift.UInt8]",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "UInt8",
+                            "printedName": "Swift.UInt8",
+                            "usr": "s:s5UInt8V"
+                          }
+                        ],
+                        "usr": "s:Sa"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14CVCCertificateV4chatSays5UInt8VGSgvg",
+                "mangledName": "$s23UniversalPassportReader14CVCCertificateV4chatSays5UInt8VGSgvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "parse",
+            "printedName": "parse(der:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "UniversalPassportReader.CVCCertificate?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CVCCertificate",
+                    "printedName": "UniversalPassportReader.CVCCertificate",
+                    "usr": "s:23UniversalPassportReader14CVCCertificateV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.UInt8]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt8",
+                    "printedName": "Swift.UInt8",
+                    "usr": "s:s5UInt8V"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23UniversalPassportReader14CVCCertificateV5parse3derACSgSays5UInt8VG_tFZ",
+            "mangledName": "$s23UniversalPassportReader14CVCCertificateV5parse3derACSgSays5UInt8VG_tFZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CVCCertificate",
+                "printedName": "UniversalPassportReader.CVCCertificate",
+                "usr": "s:23UniversalPassportReader14CVCCertificateV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CVCCertificate",
+                "printedName": "UniversalPassportReader.CVCCertificate",
+                "usr": "s:23UniversalPassportReader14CVCCertificateV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23UniversalPassportReader14CVCCertificateV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s23UniversalPassportReader14CVCCertificateV2eeoiySbAC_ACtFZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:23UniversalPassportReader14CVCCertificateV",
+        "mangledName": "$s23UniversalPassportReader14CVCCertificateV",
+        "moduleName": "UniversalPassportReader",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "EACCredentials",
+        "printedName": "EACCredentials",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "certificateChain",
+            "printedName": "certificateChain",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[UniversalPassportReader.CVCCertificate]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CVCCertificate",
+                    "printedName": "UniversalPassportReader.CVCCertificate",
+                    "usr": "s:23UniversalPassportReader14CVCCertificateV"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14EACCredentialsV16certificateChainSayAA14CVCCertificateVGvp",
+            "mangledName": "$s23UniversalPassportReader14EACCredentialsV16certificateChainSayAA14CVCCertificateVGvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[UniversalPassportReader.CVCCertificate]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CVCCertificate",
+                        "printedName": "UniversalPassportReader.CVCCertificate",
+                        "usr": "s:23UniversalPassportReader14CVCCertificateV"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14EACCredentialsV16certificateChainSayAA14CVCCertificateVGvg",
+                "mangledName": "$s23UniversalPassportReader14EACCredentialsV16certificateChainSayAA14CVCCertificateVGvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "terminalPrivateKey",
+            "printedName": "terminalPrivateKey",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SecKey",
+                "printedName": "Security.SecKey",
+                "usr": "c:@T@SecKeyRef"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14EACCredentialsV18terminalPrivateKeySo03SecG3Refavp",
+            "mangledName": "$s23UniversalPassportReader14EACCredentialsV18terminalPrivateKeySo03SecG3Refavp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SecKey",
+                    "printedName": "Security.SecKey",
+                    "usr": "c:@T@SecKeyRef"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14EACCredentialsV18terminalPrivateKeySo03SecG3Refavg",
+                "mangledName": "$s23UniversalPassportReader14EACCredentialsV18terminalPrivateKeySo03SecG3Refavg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "chatOverride",
+            "printedName": "chatOverride",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[Swift.UInt8]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Swift.UInt8]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt8",
+                        "printedName": "Swift.UInt8",
+                        "usr": "s:s5UInt8V"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14EACCredentialsV12chatOverrideSays5UInt8VGSgvp",
+            "mangledName": "$s23UniversalPassportReader14EACCredentialsV12chatOverrideSays5UInt8VGSgvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "[Swift.UInt8]?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Array",
+                        "printedName": "[Swift.UInt8]",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "UInt8",
+                            "printedName": "Swift.UInt8",
+                            "usr": "s:s5UInt8V"
+                          }
+                        ],
+                        "usr": "s:Sa"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14EACCredentialsV12chatOverrideSays5UInt8VGSgvg",
+                "mangledName": "$s23UniversalPassportReader14EACCredentialsV12chatOverrideSays5UInt8VGSgvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "signatureAlgorithm",
+            "printedName": "signatureAlgorithm",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Security.SecKeyAlgorithm?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SecKeyAlgorithm",
+                    "printedName": "Security.SecKeyAlgorithm",
+                    "usr": "c:@T@SecKeyAlgorithm"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14EACCredentialsV18signatureAlgorithmSo06SecKeyF0aSgvp",
+            "mangledName": "$s23UniversalPassportReader14EACCredentialsV18signatureAlgorithmSo06SecKeyF0aSgvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Security.SecKeyAlgorithm?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SecKeyAlgorithm",
+                        "printedName": "Security.SecKeyAlgorithm",
+                        "usr": "c:@T@SecKeyAlgorithm"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14EACCredentialsV18signatureAlgorithmSo06SecKeyF0aSgvg",
+                "mangledName": "$s23UniversalPassportReader14EACCredentialsV18signatureAlgorithmSo06SecKeyF0aSgvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(certificateChain:terminalPrivateKey:chatOverride:signatureAlgorithm:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "EACCredentials",
+                "printedName": "UniversalPassportReader.EACCredentials",
+                "usr": "s:23UniversalPassportReader14EACCredentialsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[UniversalPassportReader.CVCCertificate]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CVCCertificate",
+                    "printedName": "UniversalPassportReader.CVCCertificate",
+                    "usr": "s:23UniversalPassportReader14CVCCertificateV"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SecKey",
+                "printedName": "Security.SecKey",
+                "usr": "c:@T@SecKeyRef"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[Swift.UInt8]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Swift.UInt8]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt8",
+                        "printedName": "Swift.UInt8",
+                        "usr": "s:s5UInt8V"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Security.SecKeyAlgorithm?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SecKeyAlgorithm",
+                    "printedName": "Security.SecKeyAlgorithm",
+                    "usr": "c:@T@SecKeyAlgorithm"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:23UniversalPassportReader14EACCredentialsV16certificateChain18terminalPrivateKey12chatOverride18signatureAlgorithmACSayAA14CVCCertificateVG_So03SecI3RefaSays5UInt8VGSgSo0oiM0aSgtcfc",
+            "mangledName": "$s23UniversalPassportReader14EACCredentialsV16certificateChain18terminalPrivateKey12chatOverride18signatureAlgorithmACSayAA14CVCCertificateVG_So03SecI3RefaSays5UInt8VGSgSo0oiM0aSgtcfc",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "load",
+            "printedName": "load(certificateURLs:privateKeyURL:keyType:keySizeInBits:chatOverride:signatureAlgorithm:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "UniversalPassportReader.EACCredentials?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "EACCredentials",
+                    "printedName": "UniversalPassportReader.EACCredentials",
+                    "usr": "s:23UniversalPassportReader14EACCredentialsV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Foundation.URL]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "URL",
+                    "printedName": "Foundation.URL",
+                    "usr": "s:10Foundation3URLV"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CFString",
+                "printedName": "CoreFoundation.CFString",
+                "hasDefaultArg": true,
+                "usr": "c:@T@CFStringRef"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "hasDefaultArg": true,
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[Swift.UInt8]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Swift.UInt8]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt8",
+                        "printedName": "Swift.UInt8",
+                        "usr": "s:s5UInt8V"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Security.SecKeyAlgorithm?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SecKeyAlgorithm",
+                    "printedName": "Security.SecKeyAlgorithm",
+                    "usr": "c:@T@SecKeyAlgorithm"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23UniversalPassportReader14EACCredentialsV4load15certificateURLs13privateKeyURL7keyType0K10SizeInBits12chatOverride18signatureAlgorithmACSgSay10Foundation0J0VG_ANSo11CFStringRefaSiSays5UInt8VGSgSo03SeciS0aSgtFZ",
+            "mangledName": "$s23UniversalPassportReader14EACCredentialsV4load15certificateURLs13privateKeyURL7keyType0K10SizeInBits12chatOverride18signatureAlgorithmACSgSay10Foundation0J0VG_ANSo11CFStringRefaSiSays5UInt8VGSgSo03SeciS0aSgtFZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "terminalCertificate",
+            "printedName": "terminalCertificate",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "UniversalPassportReader.CVCCertificate?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CVCCertificate",
+                    "printedName": "UniversalPassportReader.CVCCertificate",
+                    "usr": "s:23UniversalPassportReader14CVCCertificateV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader14EACCredentialsV19terminalCertificateAA14CVCCertificateVSgvp",
+            "mangledName": "$s23UniversalPassportReader14EACCredentialsV19terminalCertificateAA14CVCCertificateVSgvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "UniversalPassportReader.CVCCertificate?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CVCCertificate",
+                        "printedName": "UniversalPassportReader.CVCCertificate",
+                        "usr": "s:23UniversalPassportReader14CVCCertificateV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader14EACCredentialsV19terminalCertificateAA14CVCCertificateVSgvg",
+                "mangledName": "$s23UniversalPassportReader14EACCredentialsV19terminalCertificateAA14CVCCertificateVSgvg",
+                "moduleName": "UniversalPassportReader",
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:23UniversalPassportReader14EACCredentialsV",
+        "mangledName": "$s23UniversalPassportReader14EACCredentialsV",
+        "moduleName": "UniversalPassportReader",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
           }
         ]
       },
@@ -12924,6 +15273,117 @@
           },
           {
             "kind": "Var",
+            "name": "eacCredentials",
+            "printedName": "eacCredentials",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "UniversalPassportReader.EACCredentials?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "EACCredentials",
+                    "printedName": "UniversalPassportReader.EACCredentials",
+                    "usr": "s:23UniversalPassportReader14EACCredentialsV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader0B9NFCReaderC14eacCredentialsAA14EACCredentialsVSgvp",
+            "mangledName": "$s23UniversalPassportReader0B9NFCReaderC14eacCredentialsAA14EACCredentialsVSgvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "UniversalPassportReader.EACCredentials?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "EACCredentials",
+                        "printedName": "UniversalPassportReader.EACCredentials",
+                        "usr": "s:23UniversalPassportReader14EACCredentialsV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader0B9NFCReaderC14eacCredentialsAA14EACCredentialsVSgvg",
+                "mangledName": "$s23UniversalPassportReader0B9NFCReaderC14eacCredentialsAA14EACCredentialsVSgvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "UniversalPassportReader.EACCredentials?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "EACCredentials",
+                        "printedName": "UniversalPassportReader.EACCredentials",
+                        "usr": "s:23UniversalPassportReader14EACCredentialsV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader0B9NFCReaderC14eacCredentialsAA14EACCredentialsVSgvs",
+                "mangledName": "$s23UniversalPassportReader0B9NFCReaderC14eacCredentialsAA14EACCredentialsVSgvs",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader0B9NFCReaderC14eacCredentialsAA14EACCredentialsVSgvM",
+                "mangledName": "$s23UniversalPassportReader0B9NFCReaderC14eacCredentialsAA14EACCredentialsVSgvM",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
             "name": "onProgress",
             "printedName": "onProgress",
             "children": [
@@ -13943,7 +16403,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(authKey:onScanCompleted:onDismiss:)",
+            "printedName": "init(authKey:eacCredentials:onScanCompleted:onDismiss:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -13961,6 +16421,21 @@
                     "name": "PassportAuthKey",
                     "printedName": "UniversalPassportReader.PassportAuthKey",
                     "usr": "s:23UniversalPassportReader0B7AuthKeyO"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "UniversalPassportReader.EACCredentials?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "EACCredentials",
+                    "printedName": "UniversalPassportReader.EACCredentials",
+                    "usr": "s:23UniversalPassportReader14EACCredentialsV"
                   }
                 ],
                 "hasDefaultArg": true,
@@ -14003,8 +16478,8 @@
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:23UniversalPassportReader0B11ScannerViewV7authKey15onScanCompleted0H7DismissAcA0b4AuthG0OSg_yAA12DocumentDataVcyyctcfc",
-            "mangledName": "$s23UniversalPassportReader0B11ScannerViewV7authKey15onScanCompleted0H7DismissAcA0b4AuthG0OSg_yAA12DocumentDataVcyyctcfc",
+            "usr": "s:23UniversalPassportReader0B11ScannerViewV7authKey14eacCredentials15onScanCompleted0J7DismissAcA0b4AuthG0OSg_AA14EACCredentialsVSgyAA12DocumentDataVcyyctcfc",
+            "mangledName": "$s23UniversalPassportReader0B11ScannerViewV7authKey14eacCredentials15onScanCompleted0J7DismissAcA0b4AuthG0OSg_AA14EACCredentialsVSgyAA12DocumentDataVcyyctcfc",
             "moduleName": "UniversalPassportReader",
             "declAttributes": [
               "Preconcurrency",
@@ -16600,6 +19075,1033 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "ChipAuthenticationInfo",
+        "printedName": "ChipAuthenticationInfo",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "oid",
+            "printedName": "oid",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV3oidSSvp",
+            "mangledName": "$s23UniversalPassportReader22ChipAuthenticationInfoV3oidSSvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV3oidSSvg",
+                "mangledName": "$s23UniversalPassportReader22ChipAuthenticationInfoV3oidSSvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "version",
+            "printedName": "version",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV7versionSivp",
+            "mangledName": "$s23UniversalPassportReader22ChipAuthenticationInfoV7versionSivp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV7versionSivg",
+                "mangledName": "$s23UniversalPassportReader22ChipAuthenticationInfoV7versionSivg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "keyId",
+            "printedName": "keyId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Int?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV5keyIdSiSgvp",
+            "mangledName": "$s23UniversalPassportReader22ChipAuthenticationInfoV5keyIdSiSgvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Int?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV5keyIdSiSgvg",
+                "mangledName": "$s23UniversalPassportReader22ChipAuthenticationInfoV5keyIdSiSgvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "agreement",
+            "printedName": "agreement",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "PACEKeyAgreement",
+                "printedName": "UniversalPassportReader.PACEKeyAgreement",
+                "usr": "s:23UniversalPassportReader16PACEKeyAgreementO"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV9agreementAA16PACEKeyAgreementOvp",
+            "mangledName": "$s23UniversalPassportReader22ChipAuthenticationInfoV9agreementAA16PACEKeyAgreementOvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PACEKeyAgreement",
+                    "printedName": "UniversalPassportReader.PACEKeyAgreement",
+                    "usr": "s:23UniversalPassportReader16PACEKeyAgreementO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV9agreementAA16PACEKeyAgreementOvg",
+                "mangledName": "$s23UniversalPassportReader22ChipAuthenticationInfoV9agreementAA16PACEKeyAgreementOvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "cipher",
+            "printedName": "cipher",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SecureMessagingCipher",
+                "printedName": "UniversalPassportReader.SecureMessagingCipher",
+                "usr": "s:23UniversalPassportReader21SecureMessagingCipherO"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV6cipherAA21SecureMessagingCipherOvp",
+            "mangledName": "$s23UniversalPassportReader22ChipAuthenticationInfoV6cipherAA21SecureMessagingCipherOvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SecureMessagingCipher",
+                    "printedName": "UniversalPassportReader.SecureMessagingCipher",
+                    "usr": "s:23UniversalPassportReader21SecureMessagingCipherO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV6cipherAA21SecureMessagingCipherOvg",
+                "mangledName": "$s23UniversalPassportReader22ChipAuthenticationInfoV6cipherAA21SecureMessagingCipherOvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "fromOID",
+            "printedName": "fromOID(_:version:keyId:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "UniversalPassportReader.ChipAuthenticationInfo?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ChipAuthenticationInfo",
+                    "printedName": "UniversalPassportReader.ChipAuthenticationInfo",
+                    "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Int?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV7fromOID_7version5keyIdACSgSS_S2iSgtFZ",
+            "mangledName": "$s23UniversalPassportReader22ChipAuthenticationInfoV7fromOID_7version5keyIdACSgSS_S2iSgtFZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ChipAuthenticationInfo",
+                "printedName": "UniversalPassportReader.ChipAuthenticationInfo",
+                "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ChipAuthenticationInfo",
+                "printedName": "UniversalPassportReader.ChipAuthenticationInfo",
+                "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s23UniversalPassportReader22ChipAuthenticationInfoV2eeoiySbAC_ACtFZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV",
+        "mangledName": "$s23UniversalPassportReader22ChipAuthenticationInfoV",
+        "moduleName": "UniversalPassportReader",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "ChipAuthenticationPublicKeyInfo",
+        "printedName": "ChipAuthenticationPublicKeyInfo",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "oid",
+            "printedName": "oid",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV3oidSSvp",
+            "mangledName": "$s23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV3oidSSvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV3oidSSvg",
+                "mangledName": "$s23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV3oidSSvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "agreement",
+            "printedName": "agreement",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "PACEKeyAgreement",
+                "printedName": "UniversalPassportReader.PACEKeyAgreement",
+                "usr": "s:23UniversalPassportReader16PACEKeyAgreementO"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV9agreementAA16PACEKeyAgreementOvp",
+            "mangledName": "$s23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV9agreementAA16PACEKeyAgreementOvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PACEKeyAgreement",
+                    "printedName": "UniversalPassportReader.PACEKeyAgreement",
+                    "usr": "s:23UniversalPassportReader16PACEKeyAgreementO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV9agreementAA16PACEKeyAgreementOvg",
+                "mangledName": "$s23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV9agreementAA16PACEKeyAgreementOvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "curveId",
+            "printedName": "curveId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Int?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV7curveIdSiSgvp",
+            "mangledName": "$s23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV7curveIdSiSgvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Int?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV7curveIdSiSgvg",
+                "mangledName": "$s23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV7curveIdSiSgvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "publicKeyBytes",
+            "printedName": "publicKeyBytes",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.UInt8]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt8",
+                    "printedName": "Swift.UInt8",
+                    "usr": "s:s5UInt8V"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV06publicG5BytesSays5UInt8VGvp",
+            "mangledName": "$s23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV06publicG5BytesSays5UInt8VGvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Swift.UInt8]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt8",
+                        "printedName": "Swift.UInt8",
+                        "usr": "s:s5UInt8V"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV06publicG5BytesSays5UInt8VGvg",
+                "mangledName": "$s23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV06publicG5BytesSays5UInt8VGvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "keyId",
+            "printedName": "keyId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Int?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV5keyIdSiSgvp",
+            "mangledName": "$s23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV5keyIdSiSgvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Int?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV5keyIdSiSgvg",
+                "mangledName": "$s23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV5keyIdSiSgvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV",
+        "mangledName": "$s23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV",
+        "moduleName": "UniversalPassportReader",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "TerminalAuthenticationInfo",
+        "printedName": "TerminalAuthenticationInfo",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "oid",
+            "printedName": "oid",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader26TerminalAuthenticationInfoV3oidSSvp",
+            "mangledName": "$s23UniversalPassportReader26TerminalAuthenticationInfoV3oidSSvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader26TerminalAuthenticationInfoV3oidSSvg",
+                "mangledName": "$s23UniversalPassportReader26TerminalAuthenticationInfoV3oidSSvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "version",
+            "printedName": "version",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader26TerminalAuthenticationInfoV7versionSivp",
+            "mangledName": "$s23UniversalPassportReader26TerminalAuthenticationInfoV7versionSivp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader26TerminalAuthenticationInfoV7versionSivg",
+                "mangledName": "$s23UniversalPassportReader26TerminalAuthenticationInfoV7versionSivg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TerminalAuthenticationInfo",
+                "printedName": "UniversalPassportReader.TerminalAuthenticationInfo",
+                "usr": "s:23UniversalPassportReader26TerminalAuthenticationInfoV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TerminalAuthenticationInfo",
+                "printedName": "UniversalPassportReader.TerminalAuthenticationInfo",
+                "usr": "s:23UniversalPassportReader26TerminalAuthenticationInfoV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23UniversalPassportReader26TerminalAuthenticationInfoV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s23UniversalPassportReader26TerminalAuthenticationInfoV2eeoiySbAC_ACtFZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:23UniversalPassportReader26TerminalAuthenticationInfoV",
+        "mangledName": "$s23UniversalPassportReader26TerminalAuthenticationInfoV",
+        "moduleName": "UniversalPassportReader",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "DG14SecurityInfos",
+        "printedName": "DG14SecurityInfos",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "chipAuthInfos",
+            "printedName": "chipAuthInfos",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[UniversalPassportReader.ChipAuthenticationInfo]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ChipAuthenticationInfo",
+                    "printedName": "UniversalPassportReader.ChipAuthenticationInfo",
+                    "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader17DG14SecurityInfosV08chipAuthF0SayAA22ChipAuthenticationInfoVGvp",
+            "mangledName": "$s23UniversalPassportReader17DG14SecurityInfosV08chipAuthF0SayAA22ChipAuthenticationInfoVGvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[UniversalPassportReader.ChipAuthenticationInfo]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ChipAuthenticationInfo",
+                        "printedName": "UniversalPassportReader.ChipAuthenticationInfo",
+                        "usr": "s:23UniversalPassportReader22ChipAuthenticationInfoV"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader17DG14SecurityInfosV08chipAuthF0SayAA22ChipAuthenticationInfoVGvg",
+                "mangledName": "$s23UniversalPassportReader17DG14SecurityInfosV08chipAuthF0SayAA22ChipAuthenticationInfoVGvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "chipAuthPublicKeys",
+            "printedName": "chipAuthPublicKeys",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[UniversalPassportReader.ChipAuthenticationPublicKeyInfo]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ChipAuthenticationPublicKeyInfo",
+                    "printedName": "UniversalPassportReader.ChipAuthenticationPublicKeyInfo",
+                    "usr": "s:23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader17DG14SecurityInfosV18chipAuthPublicKeysSayAA018ChipAuthenticationI7KeyInfoVGvp",
+            "mangledName": "$s23UniversalPassportReader17DG14SecurityInfosV18chipAuthPublicKeysSayAA018ChipAuthenticationI7KeyInfoVGvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[UniversalPassportReader.ChipAuthenticationPublicKeyInfo]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ChipAuthenticationPublicKeyInfo",
+                        "printedName": "UniversalPassportReader.ChipAuthenticationPublicKeyInfo",
+                        "usr": "s:23UniversalPassportReader31ChipAuthenticationPublicKeyInfoV"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader17DG14SecurityInfosV18chipAuthPublicKeysSayAA018ChipAuthenticationI7KeyInfoVGvg",
+                "mangledName": "$s23UniversalPassportReader17DG14SecurityInfosV18chipAuthPublicKeysSayAA018ChipAuthenticationI7KeyInfoVGvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "terminalAuthInfos",
+            "printedName": "terminalAuthInfos",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[UniversalPassportReader.TerminalAuthenticationInfo]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TerminalAuthenticationInfo",
+                    "printedName": "UniversalPassportReader.TerminalAuthenticationInfo",
+                    "usr": "s:23UniversalPassportReader26TerminalAuthenticationInfoV"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader17DG14SecurityInfosV012terminalAuthF0SayAA26TerminalAuthenticationInfoVGvp",
+            "mangledName": "$s23UniversalPassportReader17DG14SecurityInfosV012terminalAuthF0SayAA26TerminalAuthenticationInfoVGvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[UniversalPassportReader.TerminalAuthenticationInfo]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TerminalAuthenticationInfo",
+                        "printedName": "UniversalPassportReader.TerminalAuthenticationInfo",
+                        "usr": "s:23UniversalPassportReader26TerminalAuthenticationInfoV"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader17DG14SecurityInfosV012terminalAuthF0SayAA26TerminalAuthenticationInfoVGvg",
+                "mangledName": "$s23UniversalPassportReader17DG14SecurityInfosV012terminalAuthF0SayAA26TerminalAuthenticationInfoVGvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:23UniversalPassportReader17DG14SecurityInfosV",
+        "mangledName": "$s23UniversalPassportReader17DG14SecurityInfosV",
+        "moduleName": "UniversalPassportReader",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
         "name": "EFCOMInfo",
         "printedName": "EFCOMInfo",
         "children": [
@@ -16806,8 +20308,7 @@
             "mangledName": "$s23UniversalPassportReader9EFCOMInfoV12hasDataGroupySbs5UInt8VF",
             "moduleName": "UniversalPassportReader",
             "declAttributes": [
-              "AccessControl",
-              "RawDocComment"
+              "AccessControl"
             ],
             "funcSelfKind": "NonMutating"
           }
@@ -16878,6 +20379,42 @@
             "declKind": "Func",
             "usr": "s:23UniversalPassportReader19SecurityInfosParserO14parsePACEInfos4fromSayAA8PACEInfoVGSays5UInt8VG_tFZ",
             "mangledName": "$s23UniversalPassportReader19SecurityInfosParserO14parsePACEInfos4fromSayAA8PACEInfoVGSays5UInt8VG_tFZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "parseDG14",
+            "printedName": "parseDG14(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DG14SecurityInfos",
+                "printedName": "UniversalPassportReader.DG14SecurityInfos",
+                "usr": "s:23UniversalPassportReader17DG14SecurityInfosV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.UInt8]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt8",
+                    "printedName": "Swift.UInt8",
+                    "usr": "s:s5UInt8V"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23UniversalPassportReader19SecurityInfosParserO9parseDG14yAA0hdE0VSays5UInt8VGFZ",
+            "mangledName": "$s23UniversalPassportReader19SecurityInfosParserO9parseDG14yAA0hdE0VSays5UInt8VGFZ",
             "moduleName": "UniversalPassportReader",
             "static": true,
             "declAttributes": [
@@ -17141,6 +20678,880 @@
         ]
       },
       {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "UniversalPassportReader"
+      },
+      {
+        "kind": "Import",
+        "name": "Security",
+        "printedName": "Security",
+        "declKind": "Import",
+        "moduleName": "UniversalPassportReader"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "TerminalAuthStatus",
+        "printedName": "TerminalAuthStatus",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "passed",
+            "printedName": "passed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(UniversalPassportReader.TerminalAuthStatus.Type) -> UniversalPassportReader.TerminalAuthStatus",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TerminalAuthStatus",
+                    "printedName": "UniversalPassportReader.TerminalAuthStatus",
+                    "usr": "s:23UniversalPassportReader18TerminalAuthStatusO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "UniversalPassportReader.TerminalAuthStatus.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TerminalAuthStatus",
+                        "printedName": "UniversalPassportReader.TerminalAuthStatus",
+                        "usr": "s:23UniversalPassportReader18TerminalAuthStatusO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:23UniversalPassportReader18TerminalAuthStatusO6passedyA2CmF",
+            "mangledName": "$s23UniversalPassportReader18TerminalAuthStatusO6passedyA2CmF",
+            "moduleName": "UniversalPassportReader"
+          },
+          {
+            "kind": "Var",
+            "name": "failed",
+            "printedName": "failed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(UniversalPassportReader.TerminalAuthStatus.Type) -> (Swift.String) -> UniversalPassportReader.TerminalAuthStatus",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> UniversalPassportReader.TerminalAuthStatus",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TerminalAuthStatus",
+                        "printedName": "UniversalPassportReader.TerminalAuthStatus",
+                        "usr": "s:23UniversalPassportReader18TerminalAuthStatusO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "UniversalPassportReader.TerminalAuthStatus.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TerminalAuthStatus",
+                        "printedName": "UniversalPassportReader.TerminalAuthStatus",
+                        "usr": "s:23UniversalPassportReader18TerminalAuthStatusO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:23UniversalPassportReader18TerminalAuthStatusO6failedyACSScACmF",
+            "mangledName": "$s23UniversalPassportReader18TerminalAuthStatusO6failedyACSScACmF",
+            "moduleName": "UniversalPassportReader"
+          },
+          {
+            "kind": "Var",
+            "name": "noCredentials",
+            "printedName": "noCredentials",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(UniversalPassportReader.TerminalAuthStatus.Type) -> UniversalPassportReader.TerminalAuthStatus",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TerminalAuthStatus",
+                    "printedName": "UniversalPassportReader.TerminalAuthStatus",
+                    "usr": "s:23UniversalPassportReader18TerminalAuthStatusO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "UniversalPassportReader.TerminalAuthStatus.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TerminalAuthStatus",
+                        "printedName": "UniversalPassportReader.TerminalAuthStatus",
+                        "usr": "s:23UniversalPassportReader18TerminalAuthStatusO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:23UniversalPassportReader18TerminalAuthStatusO13noCredentialsyA2CmF",
+            "mangledName": "$s23UniversalPassportReader18TerminalAuthStatusO13noCredentialsyA2CmF",
+            "moduleName": "UniversalPassportReader"
+          },
+          {
+            "kind": "Var",
+            "name": "notSupported",
+            "printedName": "notSupported",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(UniversalPassportReader.TerminalAuthStatus.Type) -> UniversalPassportReader.TerminalAuthStatus",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TerminalAuthStatus",
+                    "printedName": "UniversalPassportReader.TerminalAuthStatus",
+                    "usr": "s:23UniversalPassportReader18TerminalAuthStatusO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "UniversalPassportReader.TerminalAuthStatus.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TerminalAuthStatus",
+                        "printedName": "UniversalPassportReader.TerminalAuthStatus",
+                        "usr": "s:23UniversalPassportReader18TerminalAuthStatusO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:23UniversalPassportReader18TerminalAuthStatusO12notSupportedyA2CmF",
+            "mangledName": "$s23UniversalPassportReader18TerminalAuthStatusO12notSupportedyA2CmF",
+            "moduleName": "UniversalPassportReader"
+          },
+          {
+            "kind": "Var",
+            "name": "notPerformed",
+            "printedName": "notPerformed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(UniversalPassportReader.TerminalAuthStatus.Type) -> UniversalPassportReader.TerminalAuthStatus",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TerminalAuthStatus",
+                    "printedName": "UniversalPassportReader.TerminalAuthStatus",
+                    "usr": "s:23UniversalPassportReader18TerminalAuthStatusO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "UniversalPassportReader.TerminalAuthStatus.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TerminalAuthStatus",
+                        "printedName": "UniversalPassportReader.TerminalAuthStatus",
+                        "usr": "s:23UniversalPassportReader18TerminalAuthStatusO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:23UniversalPassportReader18TerminalAuthStatusO12notPerformedyA2CmF",
+            "mangledName": "$s23UniversalPassportReader18TerminalAuthStatusO12notPerformedyA2CmF",
+            "moduleName": "UniversalPassportReader"
+          },
+          {
+            "kind": "Var",
+            "name": "isPassed",
+            "printedName": "isPassed",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader18TerminalAuthStatusO8isPassedSbvp",
+            "mangledName": "$s23UniversalPassportReader18TerminalAuthStatusO8isPassedSbvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader18TerminalAuthStatusO8isPassedSbvg",
+                "mangledName": "$s23UniversalPassportReader18TerminalAuthStatusO8isPassedSbvg",
+                "moduleName": "UniversalPassportReader",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "displayText",
+            "printedName": "displayText",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader18TerminalAuthStatusO11displayTextSSvp",
+            "mangledName": "$s23UniversalPassportReader18TerminalAuthStatusO11displayTextSSvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader18TerminalAuthStatusO11displayTextSSvg",
+                "mangledName": "$s23UniversalPassportReader18TerminalAuthStatusO11displayTextSSvg",
+                "moduleName": "UniversalPassportReader",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TerminalAuthStatus",
+                "printedName": "UniversalPassportReader.TerminalAuthStatus",
+                "usr": "s:23UniversalPassportReader18TerminalAuthStatusO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TerminalAuthStatus",
+                "printedName": "UniversalPassportReader.TerminalAuthStatus",
+                "usr": "s:23UniversalPassportReader18TerminalAuthStatusO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23UniversalPassportReader18TerminalAuthStatusO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s23UniversalPassportReader18TerminalAuthStatusO2eeoiySbAC_ACtFZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:23UniversalPassportReader18TerminalAuthStatusO",
+        "mangledName": "$s23UniversalPassportReader18TerminalAuthStatusO",
+        "moduleName": "UniversalPassportReader",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "TerminalAuthResult",
+        "printedName": "TerminalAuthResult",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "status",
+            "printedName": "status",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "TerminalAuthStatus",
+                "printedName": "UniversalPassportReader.TerminalAuthStatus",
+                "usr": "s:23UniversalPassportReader18TerminalAuthStatusO"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader18TerminalAuthResultV6statusAA0dE6StatusOvp",
+            "mangledName": "$s23UniversalPassportReader18TerminalAuthResultV6statusAA0dE6StatusOvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TerminalAuthStatus",
+                    "printedName": "UniversalPassportReader.TerminalAuthStatus",
+                    "usr": "s:23UniversalPassportReader18TerminalAuthStatusO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader18TerminalAuthResultV6statusAA0dE6StatusOvg",
+                "mangledName": "$s23UniversalPassportReader18TerminalAuthResultV6statusAA0dE6StatusOvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "details",
+            "printedName": "details",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader18TerminalAuthResultV7detailsSSvp",
+            "mangledName": "$s23UniversalPassportReader18TerminalAuthResultV7detailsSSvp",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader18TerminalAuthResultV7detailsSSvg",
+                "mangledName": "$s23UniversalPassportReader18TerminalAuthResultV7detailsSSvg",
+                "moduleName": "UniversalPassportReader",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(status:details:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "TerminalAuthResult",
+                "printedName": "UniversalPassportReader.TerminalAuthResult",
+                "usr": "s:23UniversalPassportReader18TerminalAuthResultV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TerminalAuthStatus",
+                "printedName": "UniversalPassportReader.TerminalAuthStatus",
+                "usr": "s:23UniversalPassportReader18TerminalAuthStatusO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "hasDefaultArg": true,
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:23UniversalPassportReader18TerminalAuthResultV6status7detailsAcA0dE6StatusO_SStcfc",
+            "mangledName": "$s23UniversalPassportReader18TerminalAuthResultV6status7detailsAcA0dE6StatusO_SStcfc",
+            "moduleName": "UniversalPassportReader",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "notPerformed",
+            "printedName": "notPerformed",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "TerminalAuthResult",
+                "printedName": "UniversalPassportReader.TerminalAuthResult",
+                "usr": "s:23UniversalPassportReader18TerminalAuthResultV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader18TerminalAuthResultV12notPerformedACvpZ",
+            "mangledName": "$s23UniversalPassportReader18TerminalAuthResultV12notPerformedACvpZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TerminalAuthResult",
+                    "printedName": "UniversalPassportReader.TerminalAuthResult",
+                    "usr": "s:23UniversalPassportReader18TerminalAuthResultV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader18TerminalAuthResultV12notPerformedACvgZ",
+                "mangledName": "$s23UniversalPassportReader18TerminalAuthResultV12notPerformedACvgZ",
+                "moduleName": "UniversalPassportReader",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "noCredentials",
+            "printedName": "noCredentials",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "TerminalAuthResult",
+                "printedName": "UniversalPassportReader.TerminalAuthResult",
+                "usr": "s:23UniversalPassportReader18TerminalAuthResultV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader18TerminalAuthResultV13noCredentialsACvpZ",
+            "mangledName": "$s23UniversalPassportReader18TerminalAuthResultV13noCredentialsACvpZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TerminalAuthResult",
+                    "printedName": "UniversalPassportReader.TerminalAuthResult",
+                    "usr": "s:23UniversalPassportReader18TerminalAuthResultV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader18TerminalAuthResultV13noCredentialsACvgZ",
+                "mangledName": "$s23UniversalPassportReader18TerminalAuthResultV13noCredentialsACvgZ",
+                "moduleName": "UniversalPassportReader",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "notSupported",
+            "printedName": "notSupported",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "TerminalAuthResult",
+                "printedName": "UniversalPassportReader.TerminalAuthResult",
+                "usr": "s:23UniversalPassportReader18TerminalAuthResultV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:23UniversalPassportReader18TerminalAuthResultV12notSupportedACvpZ",
+            "mangledName": "$s23UniversalPassportReader18TerminalAuthResultV12notSupportedACvpZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TerminalAuthResult",
+                    "printedName": "UniversalPassportReader.TerminalAuthResult",
+                    "usr": "s:23UniversalPassportReader18TerminalAuthResultV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:23UniversalPassportReader18TerminalAuthResultV12notSupportedACvgZ",
+                "mangledName": "$s23UniversalPassportReader18TerminalAuthResultV12notSupportedACvgZ",
+                "moduleName": "UniversalPassportReader",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TerminalAuthResult",
+                "printedName": "UniversalPassportReader.TerminalAuthResult",
+                "usr": "s:23UniversalPassportReader18TerminalAuthResultV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "TerminalAuthResult",
+                "printedName": "UniversalPassportReader.TerminalAuthResult",
+                "usr": "s:23UniversalPassportReader18TerminalAuthResultV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23UniversalPassportReader18TerminalAuthResultV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s23UniversalPassportReader18TerminalAuthResultV2eeoiySbAC_ACtFZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:23UniversalPassportReader18TerminalAuthResultV",
+        "mangledName": "$s23UniversalPassportReader18TerminalAuthResultV",
+        "moduleName": "UniversalPassportReader",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Error",
+            "printedName": "Error",
+            "usr": "s:s5ErrorP",
+            "mangledName": "$ss5ErrorP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "TerminalAuthentication",
+        "printedName": "TerminalAuthentication",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "perform",
+            "printedName": "perform(credentials:dg14:idPICC:sendAPDU:completion:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "EACCredentials",
+                "printedName": "UniversalPassportReader.EACCredentials",
+                "usr": "s:23UniversalPassportReader14EACCredentialsV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DG14SecurityInfos",
+                "printedName": "UniversalPassportReader.DG14SecurityInfos",
+                "usr": "s:23UniversalPassportReader17DG14SecurityInfosV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.UInt8]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt8",
+                    "printedName": "Swift.UInt8",
+                    "usr": "s:s5UInt8V"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(UniversalPassportReader.APDUCommand, @escaping (UniversalPassportReader.APDUResponse, (any Swift.Error)?) -> ()) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(UniversalPassportReader.APDUCommand, (UniversalPassportReader.APDUResponse, (any Swift.Error)?) -> ())",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "APDUCommand",
+                        "printedName": "UniversalPassportReader.APDUCommand",
+                        "usr": "s:23UniversalPassportReader11APDUCommandV"
+                      },
+                      {
+                        "kind": "TypeFunc",
+                        "name": "Function",
+                        "printedName": "(UniversalPassportReader.APDUResponse, (any Swift.Error)?) -> ()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Tuple",
+                            "printedName": "(UniversalPassportReader.APDUResponse, (any Swift.Error)?)",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "APDUResponse",
+                                "printedName": "UniversalPassportReader.APDUResponse",
+                                "usr": "s:23UniversalPassportReader12APDUResponseV"
+                              },
+                              {
+                                "kind": "TypeNominal",
+                                "name": "Optional",
+                                "printedName": "(any Swift.Error)?",
+                                "children": [
+                                  {
+                                    "kind": "TypeNominal",
+                                    "name": "Error",
+                                    "printedName": "any Swift.Error",
+                                    "usr": "s:s5ErrorP"
+                                  }
+                                ],
+                                "usr": "s:Sq"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(UniversalPassportReader.TerminalAuthResult) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TerminalAuthResult",
+                    "printedName": "UniversalPassportReader.TerminalAuthResult",
+                    "usr": "s:23UniversalPassportReader18TerminalAuthResultV"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23UniversalPassportReader22TerminalAuthenticationO7perform11credentials4dg146idPICC8sendAPDU10completionyAA14EACCredentialsV_AA17DG14SecurityInfosVSays5UInt8VGyAA11APDUCommandV_yAA12APDUResponseV_s5Error_pSgtctcyAA0D10AuthResultVctFZ",
+            "mangledName": "$s23UniversalPassportReader22TerminalAuthenticationO7perform11credentials4dg146idPICC8sendAPDU10completionyAA14EACCredentialsV_AA17DG14SecurityInfosVSays5UInt8VGyAA11APDUCommandV_yAA12APDUResponseV_s5Error_pSgtctcyAA0D10AuthResultVctFZ",
+            "moduleName": "UniversalPassportReader",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:23UniversalPassportReader22TerminalAuthenticationO",
+        "mangledName": "$s23UniversalPassportReader22TerminalAuthenticationO",
+        "moduleName": "UniversalPassportReader",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
         "kind": "TypeDecl",
         "name": "View",
         "printedName": "View",
@@ -17268,53 +21679,81 @@
       "value": "[]"
     },
     {
+      "filePath": "\/Users\/aayushkumar\/Desktop\/NFC_Reader_iOS\/UniversalPassportReader\/Sources\/UniversalPassportReader\/Auth\/ChipAuthentication.swift",
+      "kind": "StringLiteral",
+      "offset": 734,
+      "length": 2,
+      "value": "\"\""
+    },
+    {
+      "filePath": "\/Users\/aayushkumar\/Desktop\/NFC_Reader_iOS\/UniversalPassportReader\/Sources\/UniversalPassportReader\/Auth\/ChipAuthentication.swift",
+      "kind": "StringLiteral",
+      "offset": 932,
+      "length": 34,
+      "value": "\"Chip Authentication was not run.\""
+    },
+    {
+      "filePath": "\/Users\/aayushkumar\/Desktop\/NFC_Reader_iOS\/UniversalPassportReader\/Sources\/UniversalPassportReader\/Auth\/ChipAuthentication.swift",
+      "kind": "StringLiteral",
+      "offset": 1052,
+      "length": 54,
+      "value": "\"Chip does not expose Chip Authentication in EF.DG14.\""
+    },
+    {
       "filePath": "\/Users\/aayushkumar\/Desktop\/NFC_Reader_iOS\/UniversalPassportReader\/Sources\/UniversalPassportReader\/Models\/DocumentData.swift",
       "kind": "BooleanLiteral",
-      "offset": 1319,
+      "offset": 1419,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/aayushkumar\/Desktop\/NFC_Reader_iOS\/UniversalPassportReader\/Sources\/UniversalPassportReader\/Models\/DocumentData.swift",
       "kind": "BooleanLiteral",
-      "offset": 1365,
+      "offset": 1465,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/aayushkumar\/Desktop\/NFC_Reader_iOS\/UniversalPassportReader\/Sources\/UniversalPassportReader\/Models\/DocumentData.swift",
       "kind": "StringLiteral",
-      "offset": 1407,
+      "offset": 1507,
       "length": 6,
       "value": "\"None\""
     },
     {
       "filePath": "\/Users\/aayushkumar\/Desktop\/NFC_Reader_iOS\/UniversalPassportReader\/Sources\/UniversalPassportReader\/Models\/DocumentData.swift",
       "kind": "BooleanLiteral",
-      "offset": 1442,
+      "offset": 1542,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/aayushkumar\/Desktop\/NFC_Reader_iOS\/UniversalPassportReader\/Sources\/UniversalPassportReader\/Models\/DocumentData.swift",
       "kind": "Dictionary",
-      "offset": 1496,
+      "offset": 1596,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/aayushkumar\/Desktop\/NFC_Reader_iOS\/UniversalPassportReader\/Sources\/UniversalPassportReader\/Models\/DocumentData.swift",
       "kind": "Array",
-      "offset": 1651,
+      "offset": 1871,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/aayushkumar\/Desktop\/NFC_Reader_iOS\/UniversalPassportReader\/Sources\/UniversalPassportReader\/Models\/DocumentData.swift",
       "kind": "Array",
-      "offset": 1687,
+      "offset": 1907,
       "length": 2,
       "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/aayushkumar\/Desktop\/NFC_Reader_iOS\/UniversalPassportReader\/Sources\/UniversalPassportReader\/Auth\/EACCredentials.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3407,
+      "length": 3,
+      "value": "256"
     },
     {
       "filePath": "\/Users\/aayushkumar\/Desktop\/NFC_Reader_iOS\/UniversalPassportReader\/Sources\/UniversalPassportReader\/MRZ\/MRZParser.swift",
@@ -17466,7 +21905,7 @@
     {
       "filePath": "\/Users\/aayushkumar\/Desktop\/NFC_Reader_iOS\/UniversalPassportReader\/Sources\/UniversalPassportReader\/UI\/ResultPresentationView.swift",
       "kind": "BooleanLiteral",
-      "offset": 12785,
+      "offset": 14146,
       "length": 5,
       "value": "false"
     },
@@ -17560,6 +21999,34 @@
       "offset": 100,
       "length": 1,
       "value": "0"
+    },
+    {
+      "filePath": "\/Users\/aayushkumar\/Desktop\/NFC_Reader_iOS\/UniversalPassportReader\/Sources\/UniversalPassportReader\/Auth\/TerminalAuthentication.swift",
+      "kind": "StringLiteral",
+      "offset": 770,
+      "length": 2,
+      "value": "\"\""
+    },
+    {
+      "filePath": "\/Users\/aayushkumar\/Desktop\/NFC_Reader_iOS\/UniversalPassportReader\/Sources\/UniversalPassportReader\/Auth\/TerminalAuthentication.swift",
+      "kind": "StringLiteral",
+      "offset": 931,
+      "length": 38,
+      "value": "\"Terminal Authentication was not run.\""
+    },
+    {
+      "filePath": "\/Users\/aayushkumar\/Desktop\/NFC_Reader_iOS\/UniversalPassportReader\/Sources\/UniversalPassportReader\/Auth\/TerminalAuthentication.swift",
+      "kind": "StringLiteral",
+      "offset": 1061,
+      "length": 112,
+      "value": "\"Supply authorized CVC chain and terminal private key via PassportNFCReader.eacCredentials to run TA (DG3\/DG4).\""
+    },
+    {
+      "filePath": "\/Users\/aayushkumar\/Desktop\/NFC_Reader_iOS\/UniversalPassportReader\/Sources\/UniversalPassportReader\/Auth\/TerminalAuthentication.swift",
+      "kind": "StringLiteral",
+      "offset": 1263,
+      "length": 58,
+      "value": "\"Chip does not expose Terminal Authentication in EF.DG14.\""
     }
   ]
 }
