@@ -62,8 +62,21 @@ jobs:
                      -destination "generic/platform=iOS Simulator" \
                      clean build
 
+      - name: Validate Swift Package Manager Build
+        run: |
+          swift package dump-package > /dev/null
+          swift build --build-tests \
+            --sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
+            --triple arm64-apple-ios15.0-simulator
+
       - name: Compile and Run Performance Benchmarks
         run: |
-          swiftc -o run_benchmarks benchmark.swift UniversalPassportReader/Sources/UniversalPassportReader/UniversalPassportReaderCore.cpp UniversalPassportReader/Sources/UniversalPassportReader/Crypto/PassportCrypto.cpp UniversalPassportReader/Sources/UniversalPassportReader/NFC/ASN1Parser.cpp -lc++ -I UniversalPassportReader/Sources/UniversalPassportReader/
+          swiftc -o run_benchmarks benchmark.swift \
+            UniversalPassportReader/Sources/UniversalPassportReaderCore/UniversalPassportReaderCore.cpp \
+            UniversalPassportReader/Sources/UniversalPassportReaderCore/Crypto/PassportCrypto.cpp \
+            UniversalPassportReader/Sources/UniversalPassportReaderCore/NFC/ASN1Parser.cpp \
+            -lc++ \
+            -I UniversalPassportReader/Sources/UniversalPassportReaderCore \
+            -I UniversalPassportReader/Sources/UniversalPassportReaderCore/include
           ./run_benchmarks
 

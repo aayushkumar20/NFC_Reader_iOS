@@ -37,15 +37,15 @@ The library employs a hybrid architecture, combining the portability, speed, and
 ```
 
 ### 1. High-Performance C++ Core Engine
-Located under `UniversalPassportReader/Sources/UniversalPassportReader/`:
-* **`Crypto/PassportCrypto` ([.hpp](UniversalPassportReader/Sources/UniversalPassportReader/Crypto/PassportCrypto.hpp) / [.cpp](UniversalPassportReader/Sources/UniversalPassportReader/Crypto/PassportCrypto.cpp))**:
+Located under `UniversalPassportReader/Sources/UniversalPassportReaderCore/`:
+* **`Crypto/PassportCrypto` ([.hpp](UniversalPassportReader/Sources/UniversalPassportReaderCore/Crypto/PassportCrypto.hpp) / [.cpp](UniversalPassportReader/Sources/UniversalPassportReaderCore/Crypto/PassportCrypto.cpp))**:
   * **Basic Access Control (BAC)**: Key derivation function (KDF) using SHA-1 hashing of the document number, birth date, and expiry date.
   * **Mutual Authentication**: Handshake matching ICAO specifications. Uses Triple-DES CBC mode for challenge encryption and ISO 9797-1 MAC Algorithm 3 (Retail MAC) for checksum integrity.
   * **Secure Messaging**: ISO 7816-4 secure transmission wrapper keeping track of the 8-byte Send Sequence Counter (SSC).
-* **`NFC/ASN1Parser` ([.hpp](UniversalPassportReader/Sources/UniversalPassportReader/NFC/ASN1Parser.hpp) / [.cpp](UniversalPassportReader/Sources/UniversalPassportReader/NFC/ASN1Parser.cpp))**:
+* **`NFC/ASN1Parser` ([.hpp](UniversalPassportReader/Sources/UniversalPassportReaderCore/NFC/ASN1Parser.hpp) / [.cpp](UniversalPassportReader/Sources/UniversalPassportReaderCore/NFC/ASN1Parser.cpp))**:
   * **BER-TLV Parsing**: Native Tag-Length-Value decoder capable of reading short and long form ASN.1 structures recursively.
   * **Biometric Extractor**: Scans files for standard magic image headers (`FF D8 FF` for JPEG, and JPEG 2000 headers) to isolate raw biometric face photos.
-* **`UniversalPassportReaderCore` ([.h](UniversalPassportReader/Sources/UniversalPassportReader/UniversalPassportReaderCore.h) / [.cpp](UniversalPassportReader/Sources/UniversalPassportReader/UniversalPassportReaderCore.cpp))**:
+* **`UniversalPassportReaderCore` ([.h](UniversalPassportReader/Sources/UniversalPassportReaderCore/include/UniversalPassportReaderCore.h) / [.cpp](UniversalPassportReader/Sources/UniversalPassportReaderCore/UniversalPassportReaderCore.cpp))**:
   * Provides C-linkage APIs to bridge C++ objects directly to Swift without requiring complex Objective-C++ files.
 
 ### 2. Native Swift Platform Layer
@@ -130,7 +130,7 @@ A standalone benchmarking script [benchmark.swift](benchmark.swift) is included 
 ### Run Benchmarks Locally:
 ```bash
 # Compile and run the benchmarks
-swiftc -o run_benchmarks benchmark.swift UniversalPassportReader/Sources/UniversalPassportReader/UniversalPassportReaderCore.cpp UniversalPassportReader/Sources/UniversalPassportReader/Crypto/PassportCrypto.cpp UniversalPassportReader/Sources/UniversalPassportReader/NFC/ASN1Parser.cpp -lc++ -I UniversalPassportReader/Sources/UniversalPassportReader/
+swiftc -o run_benchmarks benchmark.swift UniversalPassportReader/Sources/UniversalPassportReaderCore/UniversalPassportReaderCore.cpp UniversalPassportReader/Sources/UniversalPassportReaderCore/Crypto/PassportCrypto.cpp UniversalPassportReader/Sources/UniversalPassportReaderCore/NFC/ASN1Parser.cpp -lc++ -I UniversalPassportReader/Sources/UniversalPassportReaderCore -I UniversalPassportReader/Sources/UniversalPassportReaderCore/include
 ./run_benchmarks
 ```
 
@@ -178,7 +178,20 @@ Triggers on version tag pushes (e.g., `v1.0.0`) to build production artifacts:
 
 You can integrate the library using one of the following methods:
 
-### Method 1: CocoaPods Integration (Recommended)
+### Method 1: Swift Package Manager (SPM — Recommended)
+In Xcode, select **File → Add Package Dependencies…** and enter:
+```
+https://github.com/aayushkumar20/NFC_Reader_iOS.git
+```
+Or add it to your `Package.swift`:
+```swift
+dependencies: [
+    .package(url: "https://github.com/aayushkumar20/NFC_Reader_iOS.git", branch: "main")
+]
+```
+The package defines two source targets (`UniversalPassportReaderCore` for the C++ engine and `UniversalPassportReader` for the Swift/SwiftUI layer) with zero external dependencies.
+
+### Method 2: CocoaPods Integration
 Add the pod specification targeting the repository source to your `Podfile`:
 
 ```ruby
@@ -191,13 +204,10 @@ end
 ```
 Run `pod install` in the terminal to retrieve and configure the package bundle.
 
-### Method 2: Manual XCFramework Integration
+### Method 3: Manual XCFramework Integration
 1. Download the compiled `UniversalPassportReader.xcframework` archive from the latest GitHub Release.
 2. Drag `UniversalPassportReader.xcframework` into your project target's **Frameworks, Libraries, and Embedded Content** section.
 3. Choose **Embed & Sign**.
-
-### Method 3: Direct Swift Package Manager (SPM)
-- Select **File -> Add Packages...** and add the repository URL `https://github.com/aayushkumar20/NFC_Reader_iOS.git` to fetch compilation schemas.
 
 ---
 

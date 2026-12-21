@@ -1,5 +1,8 @@
 import Foundation
 import CommonCrypto
+#if canImport(UniversalPassportReaderCore)
+import UniversalPassportReaderCore
+#endif
 
 public struct PassportCrypto {
     

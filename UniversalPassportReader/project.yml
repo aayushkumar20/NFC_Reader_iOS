@@ -8,11 +8,15 @@ targets:
     deploymentTarget: "15.0"
     sources:
       - path: Sources/UniversalPassportReader
+      - path: Sources/UniversalPassportReaderCore
     settings:
       CLANG_ENABLE_MODULES: YES
       SWIFT_VERSION: "5.0"
       BUILD_LIBRARY_FOR_DISTRIBUTION: YES
       GENERATE_INFOPLIST_FILE: YES
+      HEADER_SEARCH_PATHS:
+        - "$(SRCROOT)/Sources/UniversalPassportReaderCore"
+        - "$(SRCROOT)/Sources/UniversalPassportReaderCore/include"
       
   UniversalPassportReaderTests:
     type: bundle.unit-test
