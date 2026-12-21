@@ -7,19 +7,25 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		209AD47D1A6BACC402B62E5E /* CSCACertificateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14D301BDD3489A2D042D5516 /* CSCACertificateStore.swift */; };
+		2255ED82FE663C3A5E6199A9 /* ECMath.hpp in Headers */ = {isa = PBXBuildFile; fileRef = 70C7DE4D8B745DD54F52693C /* ECMath.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
+		2A8D1703E99B7A21015A77E0 /* SecurityInfos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AA344B15A3614DE453402AD /* SecurityInfos.swift */; };
 		31D289651890CE951B6A408B /* BenchmarkingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1591356B80634B01FE53CE4 /* BenchmarkingTests.swift */; };
+		33F632B6897C6B4C8697B2B8 /* PACEProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAAB32301A06F05BFD73D886 /* PACEProtocol.swift */; };
 		347B68EE5334E037EFA38646 /* ASN1Parser.hpp in Headers */ = {isa = PBXBuildFile; fileRef = ECFB13062F97FDA3251F7044 /* ASN1Parser.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		36E2BD48EC51E4F498F27021 /* ResultPresentationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29D5BC284F51F319FB973ED4 /* ResultPresentationView.swift */; };
 		408E745FC195BC44FE87AD34 /* MRZParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16963935538000A50CE5794F /* MRZParser.swift */; };
 		44C2928F56E107107E13E852 /* PassportScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E40EA350D388B907B5359BB0 /* PassportScannerView.swift */; };
 		4EF30171363DF39B22190148 /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5A5175F40E190BFB1BB23CC /* CameraPreview.swift */; };
 		5A8D671A0FAACC064E19EEE8 /* ShimmerEffect.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20FD7DEA2C6CED48A27B7AF1 /* ShimmerEffect.swift */; };
+		60C0ABDDB112A3E314DE6ACA /* ActiveAuthenticator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85CF3260901539569F250180 /* ActiveAuthenticator.swift */; };
 		66B4A8116D9994D8325377F1 /* CryptoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC118F28E91568BA47CC8B9A /* CryptoTests.swift */; };
 		7415F259B7DF8A15026B7CBA /* ScanningHUDView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0293A726E43B2C4D2BF5711F /* ScanningHUDView.swift */; };
 		7947D8043D0B5F1750CDF9BA /* UniversalPassportReader.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0F9AF149197DC88CE804BB85 /* UniversalPassportReader.framework */; };
 		7AEE0D5758F8F7AA62CDB3C7 /* UniversalPassportReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F06DA34197A5F1DC7F4013C /* UniversalPassportReaderTests.swift */; };
 		94D5A0892CBDD630C3A9F22F /* ASN1Parser.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 26247CFF8A6E95F2FF51F18B /* ASN1Parser.cpp */; };
 		9FAF7AEDBCE219F337682B56 /* PassportNFCReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E786F245367F2A82097A1DD /* PassportNFCReader.swift */; };
+		A16F2A09D06CB2F8D4A49E0C /* AuthAndValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8F8BCF38C70B1AAE9F2E142 /* AuthAndValidationTests.swift */; };
 		A2E42486D9002A88A103E794 /* UniversalPassportReaderCore.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8FFFD0F1101441D47784EA81 /* UniversalPassportReaderCore.cpp */; };
 		B0C0366461AE92BC8DF018B1 /* PassportCrypto.hpp in Headers */ = {isa = PBXBuildFile; fileRef = AF6CA937C745CBD95B5D9F19 /* PassportCrypto.hpp */; settings = {ATTRIBUTES = (Public, ); }; };
 		B3E1B6F978D1764F74DC8034 /* PassportCrypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23F8BA04A0BA0A17F93F9467 /* PassportCrypto.swift */; };
@@ -29,7 +35,10 @@
 		DD342EB840C7B84D80ECD429 /* ASN1Parser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 267ED541453AF51A559FBA9C /* ASN1Parser.swift */; };
 		DE01600777C0402E60730530 /* DocumentData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D89F161D05DE086925AAD0F /* DocumentData.swift */; };
 		E51B014E214AB9EB65EB2160 /* MRZParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 602DFDF99E8F6B1D14A62292 /* MRZParserTests.swift */; };
+		E5E16F0ED1253DC115104A60 /* PassiveAuthenticator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B57ED93B7184E10C05341BE8 /* PassiveAuthenticator.swift */; };
+		F03671711159FCB122817DAD /* SecureMessaging.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91DBE77D40735F388FB7E80D /* SecureMessaging.swift */; };
 		F3C39CF41DCA4A963B374FDB /* UniversalPassportReader.h in Headers */ = {isa = PBXBuildFile; fileRef = 41DA85435C5E5718627598F2 /* UniversalPassportReader.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		F5427D18BD23B05C8E0E5CE0 /* ECMath.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE5ADC6EE77D44F2ACCC03DB /* ECMath.cpp */; };
 		F5B7BCE101546D7B668D40CF /* APDU.swift in Sources */ = {isa = PBXBuildFile; fileRef = A12665B0515B3F792A089018 /* APDU.swift */; };
 		FE586414AEA7408257870AA5 /* MRZScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E33DA33D89EBA7325764334 /* MRZScanner.swift */; };
 /* End PBXBuildFile section */
@@ -61,8 +70,10 @@
 /* Begin PBXFileReference section */
 		0293A726E43B2C4D2BF5711F /* ScanningHUDView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanningHUDView.swift; sourceTree = "<group>"; };
 		0F9AF149197DC88CE804BB85 /* UniversalPassportReader.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = UniversalPassportReader.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		14D301BDD3489A2D042D5516 /* CSCACertificateStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSCACertificateStore.swift; sourceTree = "<group>"; };
 		16963935538000A50CE5794F /* MRZParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MRZParser.swift; sourceTree = "<group>"; };
 		181CA5647F91837ADDFE4383 /* UniversalPassportReaderCore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UniversalPassportReaderCore.h; sourceTree = "<group>"; };
+		1AA344B15A3614DE453402AD /* SecurityInfos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityInfos.swift; sourceTree = "<group>"; };
 		20FD7DEA2C6CED48A27B7AF1 /* ShimmerEffect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShimmerEffect.swift; sourceTree = "<group>"; };
 		23F8BA04A0BA0A17F93F9467 /* PassportCrypto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassportCrypto.swift; sourceTree = "<group>"; };
 		26247CFF8A6E95F2FF51F18B /* ASN1Parser.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ASN1Parser.cpp; sourceTree = "<group>"; };
@@ -74,13 +85,20 @@
 		602DFDF99E8F6B1D14A62292 /* MRZParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MRZParserTests.swift; sourceTree = "<group>"; };
 		6D89F161D05DE086925AAD0F /* DocumentData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentData.swift; sourceTree = "<group>"; };
 		6E33DA33D89EBA7325764334 /* MRZScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MRZScanner.swift; sourceTree = "<group>"; };
+		70C7DE4D8B745DD54F52693C /* ECMath.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ECMath.hpp; sourceTree = "<group>"; };
 		7F06DA34197A5F1DC7F4013C /* UniversalPassportReaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniversalPassportReaderTests.swift; sourceTree = "<group>"; };
+		85CF3260901539569F250180 /* ActiveAuthenticator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveAuthenticator.swift; sourceTree = "<group>"; };
 		8FFFD0F1101441D47784EA81 /* UniversalPassportReaderCore.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = UniversalPassportReaderCore.cpp; sourceTree = "<group>"; };
+		91DBE77D40735F388FB7E80D /* SecureMessaging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureMessaging.swift; sourceTree = "<group>"; };
 		A12665B0515B3F792A089018 /* APDU.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APDU.swift; sourceTree = "<group>"; };
 		AABF838FA3E4D60D721DBC32 /* PassportCrypto.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PassportCrypto.cpp; sourceTree = "<group>"; };
 		AF6CA937C745CBD95B5D9F19 /* PassportCrypto.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = PassportCrypto.hpp; sourceTree = "<group>"; };
+		B57ED93B7184E10C05341BE8 /* PassiveAuthenticator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassiveAuthenticator.swift; sourceTree = "<group>"; };
 		B5A5175F40E190BFB1BB23CC /* CameraPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreview.swift; sourceTree = "<group>"; };
+		CE5ADC6EE77D44F2ACCC03DB /* ECMath.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ECMath.cpp; sourceTree = "<group>"; };
 		D1591356B80634B01FE53CE4 /* BenchmarkingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BenchmarkingTests.swift; sourceTree = "<group>"; };
+		D8F8BCF38C70B1AAE9F2E142 /* AuthAndValidationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthAndValidationTests.swift; sourceTree = "<group>"; };
+		DAAB32301A06F05BFD73D886 /* PACEProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PACEProtocol.swift; sourceTree = "<group>"; };
 		DC118F28E91568BA47CC8B9A /* CryptoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoTests.swift; sourceTree = "<group>"; };
 		E40EA350D388B907B5359BB0 /* PassportScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassportScannerView.swift; sourceTree = "<group>"; };
 		ECFB13062F97FDA3251F7044 /* ASN1Parser.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ASN1Parser.hpp; sourceTree = "<group>"; };
@@ -111,6 +129,7 @@
 			isa = PBXGroup;
 			children = (
 				41DA85435C5E5718627598F2 /* UniversalPassportReader.h */,
+				696DA6C56CCB1466A76B4621 /* Auth */,
 				8740EA28673B5B546AB3B22A /* Crypto */,
 				7973E2903DC0A60E5F565DEA /* Models */,
 				95A6EC2B8B71E58F480630E7 /* MRZ */,
@@ -124,6 +143,7 @@
 		43764460DB169491B18FEB94 /* UniversalPassportReaderTests */ = {
 			isa = PBXGroup;
 			children = (
+				D8F8BCF38C70B1AAE9F2E142 /* AuthAndValidationTests.swift */,
 				D1591356B80634B01FE53CE4 /* BenchmarkingTests.swift */,
 				DC118F28E91568BA47CC8B9A /* CryptoTests.swift */,
 				602DFDF99E8F6B1D14A62292 /* MRZParserTests.swift */,
@@ -155,6 +175,16 @@
 			);
 			sourceTree = "<group>";
 		};
+		696DA6C56CCB1466A76B4621 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				85CF3260901539569F250180 /* ActiveAuthenticator.swift */,
+				14D301BDD3489A2D042D5516 /* CSCACertificateStore.swift */,
+				B57ED93B7184E10C05341BE8 /* PassiveAuthenticator.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
 		7973E2903DC0A60E5F565DEA /* Models */ = {
 			isa = PBXGroup;
 			children = (
@@ -168,7 +198,10 @@
 			children = (
 				A12665B0515B3F792A089018 /* APDU.swift */,
 				267ED541453AF51A559FBA9C /* ASN1Parser.swift */,
+				DAAB32301A06F05BFD73D886 /* PACEProtocol.swift */,
 				2E786F245367F2A82097A1DD /* PassportNFCReader.swift */,
+				91DBE77D40735F388FB7E80D /* SecureMessaging.swift */,
+				1AA344B15A3614DE453402AD /* SecurityInfos.swift */,
 			);
 			path = NFC;
 			sourceTree = "<group>";
@@ -214,6 +247,8 @@
 		E53552352B2B26D0E3BCAAC8 /* Crypto */ = {
 			isa = PBXGroup;
 			children = (
+				CE5ADC6EE77D44F2ACCC03DB /* ECMath.cpp */,
+				70C7DE4D8B745DD54F52693C /* ECMath.hpp */,
 				AABF838FA3E4D60D721DBC32 /* PassportCrypto.cpp */,
 				AF6CA937C745CBD95B5D9F19 /* PassportCrypto.hpp */,
 			);
@@ -236,6 +271,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				347B68EE5334E037EFA38646 /* ASN1Parser.hpp in Headers */,
+				2255ED82FE663C3A5E6199A9 /* ECMath.hpp in Headers */,
 				B0C0366461AE92BC8DF018B1 /* PassportCrypto.hpp in Headers */,
 				F3C39CF41DCA4A963B374FDB /* UniversalPassportReader.h in Headers */,
 				CB3586253DCF38BE816A348E /* UniversalPassportReaderCore.h in Headers */,
@@ -319,6 +355,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A16F2A09D06CB2F8D4A49E0C /* AuthAndValidationTests.swift in Sources */,
 				31D289651890CE951B6A408B /* BenchmarkingTests.swift in Sources */,
 				66B4A8116D9994D8325377F1 /* CryptoTests.swift in Sources */,
 				E51B014E214AB9EB65EB2160 /* MRZParserTests.swift in Sources */,
@@ -333,16 +370,23 @@
 				F5B7BCE101546D7B668D40CF /* APDU.swift in Sources */,
 				94D5A0892CBDD630C3A9F22F /* ASN1Parser.cpp in Sources */,
 				DD342EB840C7B84D80ECD429 /* ASN1Parser.swift in Sources */,
+				60C0ABDDB112A3E314DE6ACA /* ActiveAuthenticator.swift in Sources */,
+				209AD47D1A6BACC402B62E5E /* CSCACertificateStore.swift in Sources */,
 				4EF30171363DF39B22190148 /* CameraPreview.swift in Sources */,
 				DE01600777C0402E60730530 /* DocumentData.swift in Sources */,
+				F5427D18BD23B05C8E0E5CE0 /* ECMath.cpp in Sources */,
 				408E745FC195BC44FE87AD34 /* MRZParser.swift in Sources */,
 				FE586414AEA7408257870AA5 /* MRZScanner.swift in Sources */,
+				33F632B6897C6B4C8697B2B8 /* PACEProtocol.swift in Sources */,
+				E5E16F0ED1253DC115104A60 /* PassiveAuthenticator.swift in Sources */,
 				D3D6985F4A3B4719F226AD2D /* PassportCrypto.cpp in Sources */,
 				B3E1B6F978D1764F74DC8034 /* PassportCrypto.swift in Sources */,
 				9FAF7AEDBCE219F337682B56 /* PassportNFCReader.swift in Sources */,
 				44C2928F56E107107E13E852 /* PassportScannerView.swift in Sources */,
 				36E2BD48EC51E4F498F27021 /* ResultPresentationView.swift in Sources */,
 				7415F259B7DF8A15026B7CBA /* ScanningHUDView.swift in Sources */,
+				F03671711159FCB122817DAD /* SecureMessaging.swift in Sources */,
+				2A8D1703E99B7A21015A77E0 /* SecurityInfos.swift in Sources */,
 				5A8D671A0FAACC064E19EEE8 /* ShimmerEffect.swift in Sources */,
 				A2E42486D9002A88A103E794 /* UniversalPassportReaderCore.cpp in Sources */,
 			);
