@@ -16,9 +16,11 @@ public struct PassportScannerView: View {
     public var onScanCompleted: (DocumentData) -> Void
     public var onDismiss: () -> Void
     private let initialAuthKey: PassportAuthKey?
+    private let eacCredentials: EACCredentials?
     
-    public init(authKey: PassportAuthKey? = nil, onScanCompleted: @escaping (DocumentData) -> Void, onDismiss: @escaping () -> Void) {
+    public init(authKey: PassportAuthKey? = nil, eacCredentials: EACCredentials? = nil, onScanCompleted: @escaping (DocumentData) -> Void, onDismiss: @escaping () -> Void) {
         self.initialAuthKey = authKey
+        self.eacCredentials = eacCredentials
         self.onScanCompleted = onScanCompleted
         self.onDismiss = onDismiss
     }
@@ -126,6 +128,7 @@ public struct PassportScannerView: View {
     }
     
     private func setupScannerCallbacks() {
+        nfcReader.eacCredentials = self.eacCredentials
         nfcReader.onProgress = { status, progress in
             self.nfcStatus = status
             self.nfcProgress = progress

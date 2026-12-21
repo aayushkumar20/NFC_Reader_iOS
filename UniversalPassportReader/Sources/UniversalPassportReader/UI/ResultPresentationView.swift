@@ -156,6 +156,20 @@ public struct ResultPresentationView: View {
                                     color: activeAuthColor(data.activeAuthResult.status)
                                 )
                             }
+                            HStack(spacing: 12) {
+                                StatusWidget(
+                                    title: "Chip Auth (EAC)",
+                                    status: data.chipAuthResult.status.displayText,
+                                    systemName: "cpu.fill",
+                                    color: chipAuthColor(data.chipAuthResult.status)
+                                )
+                                StatusWidget(
+                                    title: "Term Auth (EAC)",
+                                    status: data.terminalAuthResult.status.displayText,
+                                    systemName: "person.badge.key.fill",
+                                    color: termAuthColor(data.terminalAuthResult.status)
+                                )
+                            }
                         }
                         .padding(.horizontal, 16)
                         
@@ -243,6 +257,23 @@ public struct ResultPresentationView: View {
     private func activeAuthColor(_ status: ActiveAuthStatus) -> Color {
         switch status {
         case .passed: return .green
+        case .failed: return .red
+        case .notSupported, .notPerformed: return .gray
+        }
+    }
+
+    private func chipAuthColor(_ status: ChipAuthStatus) -> Color {
+        switch status {
+        case .passed: return .green
+        case .failed: return .red
+        case .notSupported, .notPerformed: return .gray
+        }
+    }
+
+    private func termAuthColor(_ status: TerminalAuthStatus) -> Color {
+        switch status {
+        case .passed: return .green
+        case .noCredentials: return .orange
         case .failed: return .red
         case .notSupported, .notPerformed: return .gray
         }

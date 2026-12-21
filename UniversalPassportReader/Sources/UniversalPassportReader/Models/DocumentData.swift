@@ -21,6 +21,8 @@ public struct DocumentData: Identifiable {
     public let mrzCheckDigitDetails: [String: Bool]
     public let passiveAuthResult: PassiveAuthResult
     public let activeAuthResult: ActiveAuthResult
+    public let chipAuthResult: ChipAuthResult
+    public let terminalAuthResult: TerminalAuthResult
     public let availableDataGroups: [Int]
     public let readDataGroups: [Int]
 
@@ -43,6 +45,8 @@ public struct DocumentData: Identifiable {
         mrzCheckDigitDetails: [String: Bool] = [:],
         passiveAuthResult: PassiveAuthResult? = nil,
         activeAuthResult: ActiveAuthResult = .notPerformed,
+        chipAuthResult: ChipAuthResult = .notPerformed,
+        terminalAuthResult: TerminalAuthResult = .notPerformed,
         availableDataGroups: [Int] = [],
         readDataGroups: [Int] = []
     ) {
@@ -64,6 +68,8 @@ public struct DocumentData: Identifiable {
         self.passiveAuthResult = resolvedPA
         self.isPassiveAuthenticated = resolvedPA.status.isVerified
         self.activeAuthResult = activeAuthResult
+        self.chipAuthResult = chipAuthResult
+        self.terminalAuthResult = terminalAuthResult
         self.authProtocolUsed = authProtocolUsed
         self.isMRZValid = isMRZValid
         self.mrzCheckDigitDetails = mrzCheckDigitDetails

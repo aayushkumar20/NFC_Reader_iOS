@@ -51,6 +51,9 @@ public class PassportNFCReader: NSObject, NFCTagReaderSessionDelegate {
     // Trust store used for Passive Authentication
     public var trustStore: CSCACertificateStore = .shared
 
+    // Optional authorized EAC credentials (CVC chain + terminal private key) for TA (DG3/DG4)
+    public var eacCredentials: EACCredentials?
+
     // Callbacks
     public var onProgress: ((String, Double) -> Void)?
     public var onCompletion: ((DocumentData) -> Void)?
@@ -419,46 +422,108 @@ public class PassportNFCReader: NSObject, NFCTagReaderSessionDelegate {
                     self.readOptionalDataGroups(tag: tag, queue: optionalQueue, useSecure: useSM, accumulated: dgMap) { allDGs in
                         dgMap = allDGs
 
-                        // Read EF.SOD (01 1D) for Passive Authentication
-                        self.updateProgress("Reading security object (EF.SOD)...", progress: 0.85)
-                        self.readPassportFile(tag: tag, fileId: [0x01, 0x1D], useSecure: useSM) { sodBytes in
-                            let paResult: PassiveAuthResult
-                            if let sodBytes = sodBytes {
-                                self.updateProgress("Verifying Passive Authentication...", progress: 0.90)
-                                paResult = PassiveAuthenticator.verify(
-                                    sodBytes: sodBytes,
-                                    dataGroups: dgMap,
-                                    trustStore: self.trustStore
-                                )
-                            } else {
-                                paResult = PassiveAuthResult(status: .failed("EF.SOD could not be read from chip."), details: "Missing EF.SOD.")
-                            }
+                        // Run EAC Chip Authentication (and Terminal Authentication if eacCredentials supplied)
+                        let dg14Infos = dgMap[14].map { SecurityInfosParser.parseDG14($0) }
+                        let runPAAndAA: ([Int: [UInt8]], ChipAuthResult, TerminalAuthResult) -> Void = { finalDGs, caResult, taResult in
+                            let currentSM = (self.secureChannel != nil)
+                            self.updateProgress("Reading security object (EF.SOD)...", progress: 0.85)
+                            self.readPassportFile(tag: tag, fileId: [0x01, 0x1D], useSecure: currentSM) { sodBytes in
+                                let paResult: PassiveAuthResult
+                                if let sodBytes = sodBytes {
+                                    self.updateProgress("Verifying Passive Authentication...", progress: 0.90)
+                                    paResult = PassiveAuthenticator.verify(
+                                        sodBytes: sodBytes,
+                                        dataGroups: finalDGs,
+                                        trustStore: self.trustStore
+                                    )
+                                } else {
+                                    paResult = PassiveAuthResult(status: .failed("EF.SOD could not be read from chip."), details: "Missing EF.SOD.")
+                                }
 
-                            // Active Authentication if DG15 is present
-                            if let dg15Bytes = dgMap[15], let dg15Key = ActiveAuthenticator.parseDG15(dg15Bytes) {
-                                self.updateProgress("Verifying Active Authentication...", progress: 0.94)
-                                self.performActiveAuthentication(tag: tag, dg15Key: dg15Key, useSecure: useSM) { aaResult in
+                                if let dg15Bytes = finalDGs[15], let dg15Key = ActiveAuthenticator.parseDG15(dg15Bytes) {
+                                    self.updateProgress("Verifying Active Authentication...", progress: 0.94)
+                                    self.performActiveAuthentication(tag: tag, dg15Key: dg15Key, useSecure: currentSM) { aaResult in
+                                        self.finishWithData(
+                                            dg1: dg1Bytes,
+                                            dg2: dg2Bytes,
+                                            availableDGs: availableDGs,
+                                            readDGs: finalDGs.keys.sorted(),
+                                            passiveAuth: paResult,
+                                            activeAuth: aaResult,
+                                            chipAuth: caResult,
+                                            terminalAuth: taResult,
+                                            session: session
+                                        )
+                                    }
+                                } else {
                                     self.finishWithData(
                                         dg1: dg1Bytes,
                                         dg2: dg2Bytes,
                                         availableDGs: availableDGs,
-                                        readDGs: dgMap.keys.sorted(),
+                                        readDGs: finalDGs.keys.sorted(),
                                         passiveAuth: paResult,
-                                        activeAuth: aaResult,
+                                        activeAuth: .notSupported,
+                                        chipAuth: caResult,
+                                        terminalAuth: taResult,
                                         session: session
                                     )
                                 }
-                            } else {
-                                self.finishWithData(
-                                    dg1: dg1Bytes,
-                                    dg2: dg2Bytes,
-                                    availableDGs: availableDGs,
-                                    readDGs: dgMap.keys.sorted(),
-                                    passiveAuth: paResult,
-                                    activeAuth: .notSupported,
-                                    session: session
-                                )
                             }
+                        }
+
+                        if let dg14 = dg14Infos, !dg14.chipAuthInfos.isEmpty, useSM {
+                            self.updateProgress("Performing Chip Authentication (EAC)...", progress: 0.78)
+                            ChipAuthentication.perform(
+                                dg14: dg14,
+                                sendAPDU: { [weak self] cmd, cb in
+                                    self?.sendSecureAPDU(tag: tag, command: cmd, completion: cb)
+                                },
+                                completion: { caOutcome in
+                                    switch caOutcome {
+                                    case .success(let caSession):
+                                        self.secureChannel = caSession.channel
+                                        if let creds = self.eacCredentials, !dg14.terminalAuthInfos.isEmpty {
+                                            self.updateProgress("Performing Terminal Authentication (EAC)...", progress: 0.82)
+                                            TerminalAuthentication.perform(
+                                                credentials: creds,
+                                                dg14: dg14,
+                                                idPICC: caSession.idPICC,
+                                                sendAPDU: { [weak self] cmd, cb in
+                                                    self?.sendSecureAPDU(tag: tag, command: cmd, completion: cb)
+                                                },
+                                                completion: { taResult in
+                                                    if taResult.status.isPassed {
+                                                        var eacQueue: [(num: Int, fileId: [UInt8])] = []
+                                                        if comInfo == nil || comInfo!.hasDataGroup(0x63) {
+                                                            eacQueue.append((3, [0x01, 0x03])) // Fingerprints
+                                                        }
+                                                        if comInfo == nil || comInfo!.hasDataGroup(0x76) {
+                                                            eacQueue.append((4, [0x01, 0x04])) // Iris
+                                                        }
+                                                        self.readOptionalDataGroups(tag: tag, queue: eacQueue, useSecure: true, accumulated: dgMap) { extendedDGs in
+                                                            runPAAndAA(extendedDGs, caSession.result, taResult)
+                                                        }
+                                                    } else {
+                                                        runPAAndAA(dgMap, caSession.result, taResult)
+                                                    }
+                                                }
+                                            )
+                                        } else {
+                                            let taResult: TerminalAuthResult = dg14.terminalAuthInfos.isEmpty ? .notSupported : .noCredentials
+                                            runPAAndAA(dgMap, caSession.result, taResult)
+                                        }
+                                    case .failure(let caErr):
+                                        let taResult: TerminalAuthResult = dg14.terminalAuthInfos.isEmpty ? .notSupported : .notPerformed
+                                        runPAAndAA(dgMap, caErr, taResult)
+                                    }
+                                }
+                            )
+                        } else {
+                            let caResult: ChipAuthResult = .notSupported
+                            let taResult: TerminalAuthResult = (dg14Infos?.terminalAuthInfos.isEmpty == false)
+                                ? (self.eacCredentials == nil ? .noCredentials : .notPerformed)
+                                : .notSupported
+                            runPAAndAA(dgMap, caResult, taResult)
                         }
                     }
                 }
@@ -517,6 +582,8 @@ public class PassportNFCReader: NSObject, NFCTagReaderSessionDelegate {
         readDGs: [Int],
         passiveAuth: PassiveAuthResult,
         activeAuth: ActiveAuthResult,
+        chipAuth: ChipAuthResult,
+        terminalAuth: TerminalAuthResult,
         session: NFCTagReaderSession
     ) {
         let nodes = ASN1Parser.parse(bytes: dg1)
@@ -574,6 +641,8 @@ public class PassportNFCReader: NSObject, NFCTagReaderSessionDelegate {
             mrzCheckDigitDetails: finalMRZ.checkDigitResults,
             passiveAuthResult: passiveAuth,
             activeAuthResult: activeAuth,
+            chipAuthResult: chipAuth,
+            terminalAuthResult: terminalAuth,
             availableDataGroups: availableDGs,
             readDataGroups: readDGs
         )
